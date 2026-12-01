@@ -1,0 +1,2490 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zenith Labs — Building Intelligence. Shaping Tomorrow.</title>
+  <meta name="description" content="Zenith Labs Ltd. is an independent AI Product & Technology Company developing intelligent technologies and next-generation digital products." />
+
+  <!-- Google Fonts: Space Grotesk (Primary Display & Body) & JetBrains Mono (Secondary Technical Micro-Details) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Three.js WebGL CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#050608',
+            charcoal: '#0B0E14',
+            silver: '#E5E7EB',
+            muted: '#9CA3AF',
+            dimmed: '#6B7280',
+            royal: '#1D63ED',
+            royalhover: '#2563EB',
+            emeraldglow: '#10B981',
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Space Grotesk"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          letterSpacing: {
+            tightest: '-0.03em',
+            eyebrow: '0.16em',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #050608;
+      --text-white: #FFFFFF;
+      --text-silver: #E5E7EB;
+      --text-muted: #9CA3AF;
+      --accent-royal: #1D63ED;
+      --accent-emerald: #10B981;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-white);
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Minimal Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050608;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(29, 99, 237, 0.65);
+    }
+
+    /* Reference Dot-Matrix Background Pattern with Radial Vignette Fade */
+    .dot-matrix-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-color: #050608;
+    }
+
+    .dot-matrix-pattern {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 20px 20px;
+      mask-image: radial-gradient(ellipse 85% 78% at 52% 48%, rgba(0, 0, 0, 0.95) 20%, rgba(0, 0, 0, 0.35) 68%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 78% at 52% 48%, rgba(0, 0, 0, 0.95) 20%, rgba(0, 0, 0, 0.35) 68%, transparent 100%);
+    }
+
+    /* Subtle Ambient Depth Glow Behind 3D Sculpture */
+    .ambient-studio-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 72% 50%, rgba(124, 58, 237, 0.14) 0%, rgba(37, 99, 235, 0.10) 26%, rgba(5, 6, 8, 0) 60%),
+        radial-gradient(circle at 22% 48%, rgba(255, 255, 255, 0.02) 0%, transparent 50%);
+    }
+
+    /* Fixed 3D WebGL Canvas */
+    #webgl-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+
+    /* Clean Crisp Display Headline Gradient (Matches Reference Silver-White Luminance) */
+    .hero-headline-gradient {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F3F4F6 60%, #D1D5DB 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Reference Status Pill Badge */
+    .status-pill-badge {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* Reference Primary Royal Blue Button */
+    .btn-royal-primary {
+      background-color: #1D63ED;
+      color: #FFFFFF;
+      border-radius: 8px;
+      box-shadow: 0 8px 28px -4px rgba(29, 99, 237, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
+      transition: background-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+    }
+
+    .btn-royal-primary:hover {
+      background-color: #2563EB;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 34px -4px rgba(37, 99, 235, 0.62), inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
+    }
+
+    /* Reference Top-Right Contact Button */
+    .btn-nav-contact {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      transition: all 0.25s ease;
+    }
+
+    .btn-nav-contact:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* Sticky Navbar Scrolled State */
+    .navbar-scrolled {
+      background: rgba(5, 6, 8, 0.8);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Dark Glassmorphism Card Surface for Sections 02–08 */
+    .glass-surface {
+      position: relative;
+      background: rgba(11, 14, 20, 0.66);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.78), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, background-color 0.35s ease, box-shadow 0.4s ease;
+    }
+
+    .glass-card-interactive:hover {
+      background: rgba(16, 21, 32, 0.8);
+      border-color: rgba(255, 255, 255, 0.24);
+      transform: translateY(-3px);
+      box-shadow: 0 28px 65px -12px rgba(29, 99, 237, 0.16), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+    }
+
+    /* Scroll Reveal Choreography */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+    .reveal-delay-3 { transition-delay: 0.24s; }
+    .reveal-delay-4 { transition-delay: 0.32s; }
+
+    /* Reduced Motion Support */
+    body.reduced-motion .reveal-up {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+    body.reduced-motion .ar-scan-line {
+      animation: none !important;
+    }
+
+    /* AR Wireframe Scan Animation inside DYD Showcase */
+    @keyframes arScan {
+      0%, 100% { transform: translateY(0%); opacity: 0.35; }
+      50% { transform: translateY(220px); opacity: 0.9; }
+    }
+    .ar-scan-line {
+      animation: arScan 4.5s ease-in-out infinite;
+    }
+
+    /* Hairline Values Cell Hover Spotlight */
+    .value-cell {
+      position: relative;
+      transition: background-color 0.35s ease;
+    }
+    .value-cell:hover {
+      background-color: rgba(255, 255, 255, 0.025);
+    }
+
+    /* Custom Form Inputs */
+    .zenith-input {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+    .zenith-input::placeholder {
+      color: rgba(156, 163, 175, 0.55);
+    }
+    .zenith-input:focus {
+      outline: none;
+      border-color: #1D63ED;
+      background: rgba(15, 20, 30, 0.75);
+      box-shadow: 0 0 0 3px rgba(29, 99, 237, 0.2);
+    }
+    .zenith-input.input-error {
+      border-color: #F43F5E;
+      box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.16);
+    }
+
+    /* Custom Select Arrow */
+    select.zenith-input {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23E5E7EB' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 16px;
+    }
+    select.zenith-input option {
+      background-color: #0B0E14;
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-white selection:bg-royal/40 selection:text-white">
+
+  <!-- =====================================================================
+       00. GLOBAL PRELOADER / INITIAL BOOT SCREEN
+       ===================================================================== -->
+  <div id="preloader" class="fixed inset-0 z-[9999] bg-obsidian flex flex-col items-center justify-center transition-opacity duration-700 ease-out">
+    <div class="text-center">
+      <div class="font-display font-bold text-xl sm:text-2xl tracking-[-0.02em] text-white mb-6">
+        Zenith Labs
+      </div>
+      <div class="w-[200px] h-[1px] bg-white/10 mx-auto overflow-hidden mb-3">
+        <div id="preloader-bar" class="h-full bg-white w-0 transition-all duration-150 ease-out"></div>
+      </div>
+      <div class="flex items-center justify-between w-[200px] mx-auto font-mono text-[11px] tracking-[0.16em] text-dimmed">
+        <span>INITIALIZING</span>
+        <span id="preloader-percent" class="text-silver">00%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       DOT-MATRIX TEXTURE & PERSISTENT 3D LIQUID-CHROME RIBBON CANVAS
+       ===================================================================== -->
+  <div class="dot-matrix-backdrop"></div>
+  <div class="dot-matrix-pattern"></div>
+  <div class="ambient-studio-glow"></div>
+  <canvas id="webgl-canvas" aria-hidden="true"></canvas>
+
+  <!-- =====================================================================
+       01. TOP NAVIGATION BAR (EXACT MATCH TO REFERENCE SCREENSHOT)
+       ===================================================================== -->
+  <header id="navbar" class="fixed top-0 left-0 w-full z-[1000] h-16 md:h-20 transition-all duration-300">
+    <div class="max-w-[1280px] h-full mx-auto px-5 md:px-10 lg:px-12 flex items-center justify-between">
+      <!-- Left: Brand Wordmark ("Zenith Labs") -->
+      <a href="#hero" class="font-display font-bold text-[18px] tracking-[-0.02em] text-white hover:opacity-90 transition-opacity focus:outline-none">
+        Zenith Labs
+      </a>
+
+      <!-- Center: 5 Navigation Links with Active Scroll-Spy -->
+      <nav class="hidden md:flex items-center gap-8 lg:gap-10" aria-label="Primary Navigation">
+        <a href="#hero" data-nav-target="hero" class="nav-spy-link text-[14px] font-medium text-white transition-colors">Home</a>
+        <a href="#about" data-nav-target="about" class="nav-spy-link text-[14px] font-normal text-muted hover:text-white transition-colors">About</a>
+        <a href="#technology" data-nav-target="technology" class="nav-spy-link text-[14px] font-normal text-muted hover:text-white transition-colors">Technology</a>
+        <a href="#ventures" data-nav-target="ventures" class="nav-spy-link text-[14px] font-normal text-muted hover:text-white transition-colors">Ventures</a>
+        <a href="#vision" data-nav-target="vision" class="nav-spy-link text-[14px] font-normal text-muted hover:text-white transition-colors">Vision</a>
+      </nav>
+
+      <!-- Right: Sleek Dark Rounded Contact Button -->
+      <div class="hidden md:flex items-center">
+        <a href="#contact" class="btn-nav-contact text-[14px] font-medium text-white px-[18px] py-[8px]">
+          Contact
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Button (< 768px) -->
+      <button id="mobile-menu-btn" type="button" aria-label="Open Navigation Menu" aria-expanded="false" class="md:hidden p-3 -mr-3 text-silver hover:text-white focus:outline-none">
+        <div class="w-5 flex flex-col gap-1.5">
+          <span class="block w-full h-[1.5px] bg-current transition-transform"></span>
+          <span class="block w-full h-[1.5px] bg-current transition-transform"></span>
+        </div>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Full-Screen Overlay Menu (< 768px) -->
+  <div id="mobile-drawer" class="fixed inset-0 z-[1100] bg-obsidian/95 backdrop-blur-2xl hidden flex-col justify-between p-6 sm:p-10">
+    <div class="flex items-center justify-between h-12">
+      <a href="#hero" class="mobile-nav-link font-display font-bold text-[18px] tracking-[-0.02em] text-white">
+        Zenith Labs
+      </a>
+      <button id="mobile-close-btn" type="button" aria-label="Close Navigation Menu" class="p-3 -mr-3 text-silver hover:text-white">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="flex flex-col gap-6 my-auto" aria-label="Mobile Navigation">
+      <div class="font-mono text-[11px] tracking-[0.16em] uppercase text-dimmed mb-1">NAVIGATION</div>
+      <a href="#hero" class="mobile-nav-link font-display text-3xl font-semibold text-white hover:text-royal transition-colors">Home</a>
+      <a href="#about" class="mobile-nav-link font-display text-3xl font-semibold text-white hover:text-royal transition-colors">About</a>
+      <a href="#technology" class="mobile-nav-link font-display text-3xl font-semibold text-white hover:text-royal transition-colors">Technology</a>
+      <a href="#ventures" class="mobile-nav-link font-display text-3xl font-semibold text-white hover:text-royal transition-colors">Ventures</a>
+      <a href="#vision" class="mobile-nav-link font-display text-3xl font-semibold text-white hover:text-royal transition-colors">Vision</a>
+      <a href="#contact" class="mobile-nav-link font-display text-3xl font-semibold text-royal hover:text-white transition-colors">Contact</a>
+    </nav>
+
+    <div class="border-t border-white/10 pt-5 flex items-center justify-between text-xs text-dimmed font-mono">
+      <span>ZENITH LABS LTD.</span>
+      <span>© 2026</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MAIN CONTENT LAYER (ABOVE 3D SCULPTURE CANVAS: z-10)
+       ===================================================================== -->
+  <main class="relative z-10">
+
+    <!-- ===================================================================
+         SECTION 01 — HERO (#hero) — EXACT REFERENCE LAYOUT
+         =================================================================== -->
+    <section id="hero" data-section="hero" class="relative min-h-screen flex flex-col justify-center px-5 md:px-10 lg:px-12 pt-24 pb-20">
+      <div class="max-w-[1280px] w-full mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+          <!-- Left Column (~55% -> 7 columns on 12-col grid): Left-Aligned Typography & CTA -->
+          <div class="lg:col-span-7 flex flex-col items-start text-left">
+            <!-- Top Status Pill Badge with Glowing Emerald Dot -->
+            <div class="reveal-up status-pill-badge inline-flex items-center gap-2.5 rounded-full px-[14px] py-[6px] mb-7">
+              <span class="w-[7px] h-[7px] rounded-full bg-emeraldglow shadow-[0_0_10px_#10B981]"></span>
+              <span class="font-sans text-[13px] font-normal text-silver tracking-[-0.01em]">
+                Engineering the next frontier
+              </span>
+            </div>
+
+            <!-- Primary Headline (H1) -->
+            <h1 class="reveal-up reveal-delay-1 font-display font-semibold text-[42px] sm:text-[54px] lg:text-[66px] leading-[1.08] tracking-tightest hero-headline-gradient mb-6">
+              Building Intelligence.<br />
+              Shaping Tomorrow
+            </h1>
+
+            <!-- Supporting Text -->
+            <p class="reveal-up reveal-delay-2 font-sans text-[15px] leading-[1.6] text-muted max-w-[460px] mb-9">
+              We develop intelligent technologies and next-generation digital products that transform the way people interact with the world.
+            </p>
+
+            <!-- Primary CTA Button: Solid Vibrant Royal Blue Rounded Button -->
+            <div class="reveal-up reveal-delay-3">
+              <a href="#ventures" class="btn-royal-primary group inline-flex items-center gap-2.5 px-[22px] py-[12px] text-[14px] font-medium">
+                <span>Explore Our Ventures</span>
+                <span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column (~45% -> 5 columns): Open Stage Framing 3D Liquid-Chrome Knot -->
+          <div class="lg:col-span-5 min-h-[280px] sm:min-h-[360px] lg:min-h-[460px] pointer-events-none" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- Bottom Center Subtle "Scroll to Explore" Label -->
+      <a href="#about" aria-label="Scroll to About Us" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-[12px] font-sans text-dimmed hover:text-silver transition-colors">
+        Scroll to Explore
+      </a>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 02 — ABOUT US (#about)
+         =================================================================== -->
+    <section id="about" data-section="about" class="relative py-24 md:py-36 lg:py-44 px-5 md:px-10 lg:px-12">
+      <div class="max-w-[1280px] mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Left 50% Open Visual Stage for 3D Sculpture (glides left on scroll) -->
+          <div class="hidden lg:flex lg:col-span-6 flex-col justify-end min-h-[360px] pointer-events-none">
+            <div class="inline-flex items-center gap-2.5 font-mono text-[11px] tracking-[0.16em] text-dimmed uppercase">
+              <span class="w-1.5 h-1.5 rounded-full bg-royal"></span>
+              <span>ZENITH LABS // CORE ARCHITECTURE</span>
+            </div>
+          </div>
+
+          <!-- Right 50% Narrative Block with Vertical Scroll-Progress Line -->
+          <div class="lg:col-span-6">
+            <div class="relative pl-6 sm:pl-9">
+              <!-- Vertical 1px Track & Scroll Progress Fill -->
+              <div class="absolute left-0 top-1 bottom-1 w-[1px] bg-white/10 overflow-hidden">
+                <div id="about-progress-line" class="w-full bg-gradient-to-b from-royal via-white to-silver transition-all duration-200 ease-out" style="height: 25%;"></div>
+              </div>
+
+              <!-- Section Index Tag -->
+              <div class="reveal-up font-mono text-xs uppercase tracking-eyebrow text-silver/80 mb-4">
+                01 / WHO WE ARE
+              </div>
+
+              <!-- Section Headline (H2) -->
+              <h2 class="reveal-up reveal-delay-1 font-display font-semibold text-3xl sm:text-5xl lg:text-[50px] leading-[1.08] tracking-tightest hero-headline-gradient mb-8">
+                Beyond Technology.<br />Beyond Today.
+              </h2>
+
+              <!-- 4 Exact Narrative Paragraphs -->
+              <div class="reveal-up reveal-delay-2 space-y-5 text-[15px] sm:text-[16px] leading-[1.7] text-silver/90">
+                <p>
+                  Zenith Labs is an independent technology company dedicated to developing artificial intelligence, intelligent software, and next-generation digital products.
+                </p>
+                <p>
+                  We operate at the intersection of technology, engineering, creativity, and human experience.
+                </p>
+                <p class="text-muted">
+                  Our mission is to transform complex challenges into intuitive, scalable technologies that create meaningful real-world impact.
+                </p>
+                <p class="text-muted">
+                  We believe that innovation is not simply about what technology can do, but about what it enables people to achieve.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 03 — OUR TECHNOLOGY (#technology)
+         =================================================================== -->
+    <section id="technology" data-section="technology" class="relative py-24 md:py-36 px-5 md:px-10 lg:px-12">
+      <div class="max-w-[1280px] mx-auto">
+        <!-- Section Header -->
+        <div class="max-w-2xl mb-14 md:mb-16">
+          <div class="reveal-up font-mono text-xs uppercase tracking-eyebrow text-silver/80 mb-4">
+            02 / TECHNOLOGICAL CAPABILITIES
+          </div>
+          <h2 class="reveal-up reveal-delay-1 font-display font-semibold text-3xl sm:text-5xl lg:text-[52px] leading-[1.08] tracking-tightest hero-headline-gradient mb-5">
+            Intelligence by Design.
+          </h2>
+          <p class="reveal-up reveal-delay-2 text-[15px] sm:text-base text-muted leading-[1.65]">
+            We combine emerging technologies with advanced engineering and product development to create a new generation of intelligent digital experiences.
+          </p>
+        </div>
+
+        <!-- 2x2 Dark Glass Bento Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Card 01: Artificial Intelligence -->
+          <article data-tech-card="ai" class="tech-bento-card reveal-up glass-surface glass-card-interactive rounded-2xl p-8 sm:p-10 flex flex-col justify-between min-h-[250px] group">
+            <div class="flex items-start justify-between mb-8">
+              <div class="w-11 h-11 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-white group-hover:border-royal/60 group-hover:text-royal transition-all">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle cx="12" cy="12" r="3" />
+                  <circle cx="5" cy="6" r="1.75" />
+                  <circle cx="19" cy="6" r="1.75" />
+                  <circle cx="5" cy="18" r="1.75" />
+                  <circle cx="19" cy="18" r="1.75" />
+                  <path d="M6.5 7.2L9.8 10.2M17.5 7.2L14.2 10.2M6.5 16.8L9.8 13.8M17.5 16.8L14.2 13.8" />
+                </svg>
+              </div>
+              <span class="font-mono text-xs tracking-[0.16em] text-dimmed group-hover:text-silver transition-colors">01</span>
+            </div>
+            <div>
+              <h3 class="font-display font-semibold text-2xl text-white tracking-tight mb-3">
+                Artificial Intelligence
+              </h3>
+              <p class="text-muted text-[15px] leading-[1.65]">
+                Generative AI, intelligent systems, computer vision and AI-powered automation.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 02: Spatial Computing -->
+          <article data-tech-card="spatial" class="tech-bento-card reveal-up reveal-delay-1 glass-surface glass-card-interactive rounded-2xl p-8 sm:p-10 flex flex-col justify-between min-h-[250px] group">
+            <div class="flex items-start justify-between mb-8">
+              <div class="w-11 h-11 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-white group-hover:border-royal/60 group-hover:text-royal transition-all">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M12 2.5L20.5 7.25V16.75L12 21.5L3.5 16.75V7.25L12 2.5Z" />
+                  <path d="M12 21.5V12M12 12L20.5 7.25M12 12L3.5 7.25" />
+                </svg>
+              </div>
+              <span class="font-mono text-xs tracking-[0.16em] text-dimmed group-hover:text-silver transition-colors">02</span>
+            </div>
+            <div>
+              <h3 class="font-display font-semibold text-2xl text-white tracking-tight mb-3">
+                Spatial Computing
+              </h3>
+              <p class="text-muted text-[15px] leading-[1.65]">
+                3D visualization, augmented reality and immersive digital experiences.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 03: Software Engineering -->
+          <article data-tech-card="software" class="tech-bento-card reveal-up reveal-delay-2 glass-surface glass-card-interactive rounded-2xl p-8 sm:p-10 flex flex-col justify-between min-h-[250px] group">
+            <div class="flex items-start justify-between mb-8">
+              <div class="w-11 h-11 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-white group-hover:border-royal/60 group-hover:text-royal transition-all">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M12 3L21 7.5L12 12L3 7.5L12 3Z" />
+                  <path d="M3 12L12 16.5L21 12" />
+                  <path d="M3 16.5L12 21L21 16.5" />
+                </svg>
+              </div>
+              <span class="font-mono text-xs tracking-[0.16em] text-dimmed group-hover:text-silver transition-colors">03</span>
+            </div>
+            <div>
+              <h3 class="font-display font-semibold text-2xl text-white tracking-tight mb-3">
+                Software Engineering
+              </h3>
+              <p class="text-muted text-[15px] leading-[1.65]">
+                Scalable software platforms, digital infrastructure and intelligent systems.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 04: Research & Innovation -->
+          <article data-tech-card="research" class="tech-bento-card reveal-up reveal-delay-3 glass-surface glass-card-interactive rounded-2xl p-8 sm:p-10 flex flex-col justify-between min-h-[250px] group">
+            <div class="flex items-start justify-between mb-8">
+              <div class="w-11 h-11 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-white group-hover:border-royal/60 group-hover:text-royal transition-all">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle cx="12" cy="12" r="2" />
+                  <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(30 12 12)" />
+                  <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(-30 12 12)" />
+                </svg>
+              </div>
+              <span class="font-mono text-xs tracking-[0.16em] text-dimmed group-hover:text-silver transition-colors">04</span>
+            </div>
+            <div>
+              <h3 class="font-display font-semibold text-2xl text-white tracking-tight mb-3">
+                Research &amp; Innovation
+              </h3>
+              <p class="text-muted text-[15px] leading-[1.65]">
+                Exploring emerging technologies, developing new concepts and identifying future product opportunities.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 04 — OUR VENTURES (#ventures)
+         =================================================================== -->
+    <section id="ventures" data-section="ventures" class="relative py-24 md:py-36 px-5 md:px-10 lg:px-12">
+      <div class="max-w-[1280px] mx-auto">
+        <!-- Section Header -->
+        <div class="max-w-2xl mb-14 md:mb-16">
+          <div class="reveal-up font-mono text-xs uppercase tracking-eyebrow text-silver/80 mb-4">
+            03 / OUR PORTFOLIO
+          </div>
+          <h2 class="reveal-up reveal-delay-1 font-display font-semibold text-3xl sm:text-5xl lg:text-[52px] leading-[1.08] tracking-tightest hero-headline-gradient mb-5">
+            Ideas Engineered Into Reality.
+          </h2>
+          <p class="reveal-up reveal-delay-2 text-[15px] sm:text-base text-muted leading-[1.65]">
+            We develop independent technology ventures designed to challenge conventional approaches and redefine industries.
+          </p>
+        </div>
+
+        <!-- Full-Width Flagship Venture Showcase Card: DYD — Design Your Dream -->
+        <div class="reveal-up glass-surface rounded-3xl p-6 sm:p-10 lg:p-12 mb-6 overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <!-- Left Column: Venture Metadata & Copy -->
+            <div class="lg:col-span-6 flex flex-col items-start">
+              <div class="status-pill-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-[11px] tracking-[0.15em] uppercase text-silver mb-6">
+                <span class="w-1.5 h-1.5 rounded-full bg-emeraldglow"></span>
+                <span>01 / FLAGSHIP VENTURE</span>
+              </div>
+
+              <h3 class="font-display font-semibold text-3xl sm:text-4xl lg:text-[40px] leading-[1.12] tracking-tight text-white mb-3">
+                DYD — Design Your Dream
+              </h3>
+
+              <p class="font-display font-medium text-lg text-silver mb-6">
+                Reimagining the way people shop for their homes.
+              </p>
+
+              <div class="space-y-4 text-muted text-[15px] leading-[1.68] mb-8">
+                <p>
+                  DYD is an AI-powered visualization platform that enables customers to experience real products in their own spaces before making a purchase.
+                </p>
+                <p>
+                  By combining artificial intelligence, computer vision, 3D visualization, and augmented reality, DYD bridges the gap between digital shopping and physical reality.
+                </p>
+              </div>
+
+              <!-- 4 Domain Tags -->
+              <div class="flex flex-wrap gap-2 mb-9">
+                <span class="px-3.5 py-1.5 rounded-full text-xs font-mono text-silver bg-white/[0.04] border border-white/10">Artificial Intelligence</span>
+                <span class="px-3.5 py-1.5 rounded-full text-xs font-mono text-silver bg-white/[0.04] border border-white/10">Retail Technology</span>
+                <span class="px-3.5 py-1.5 rounded-full text-xs font-mono text-silver bg-white/[0.04] border border-white/10">Computer Vision</span>
+                <span class="px-3.5 py-1.5 rounded-full text-xs font-mono text-silver bg-white/[0.04] border border-white/10">Augmented Reality</span>
+              </div>
+
+              <!-- Explore DYD CTA Button -->
+              <button type="button" id="open-dyd-modal-btn" class="btn-royal-primary group inline-flex items-center gap-2 px-6 py-3 text-[14px] font-medium cursor-pointer">
+                <span>Explore DYD</span>
+                <span class="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+              </button>
+            </div>
+
+            <!-- Right Column: iPad Pro 12.9" DYD AI Simulation Mockup -->
+            <div class="lg:col-span-6">
+              <!-- Outer iPad Pro 12.9-inch Hardware Bezel -->
+              <div class="relative mx-auto w-full max-w-[580px] rounded-[20px] sm:rounded-[24px] bg-[#232428] p-[9px] sm:p-[12px] border border-white/15 shadow-[0_28px_70px_-12px_rgba(0,0,0,0.9),inset_0_1px_1px_rgba(255,255,255,0.22)]">
+                <!-- Subtle Landscape Front Camera Sensor on Left Bezel -->
+                <div class="hidden sm:block absolute left-[5px] top-1/2 -translate-y-1/2 w-[3.5px] h-[3.5px] rounded-full bg-[#0F1013] border border-white/10" aria-hidden="true"></div>
+
+                <!-- Inner iPad Pro Display Screen (DYD Platform UI) -->
+                <div class="w-full rounded-[12px] sm:rounded-[14px] bg-white text-slate-900 overflow-hidden shadow-inner select-none">
+                  <!-- Top DYD Application Navigation Bar -->
+                  <div class="flex items-center justify-between gap-2 px-3 sm:px-4 py-2 border-b border-slate-100 bg-white">
+                    <!-- Left: Brand Architecture Icon & Menu Links -->
+                    <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+                      <svg class="w-4 h-4 text-slate-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M4 20V8l5-3v15M9 20V4l6 3v13M15 20v-9l5 2v7M2 20h20" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                      <div class="flex items-center gap-2 sm:gap-2.5 text-[6px] sm:text-[7.5px] font-medium text-slate-600 truncate">
+                        <span class="whitespace-nowrap">DYD Business</span>
+                        <span class="whitespace-nowrap">Community</span>
+                        <span class="whitespace-nowrap">Pricing</span>
+                        <span class="hidden sm:inline whitespace-nowrap">Contact us</span>
+                        <span class="hidden sm:inline whitespace-nowrap">Schedule Meeting</span>
+                      </div>
+                    </div>
+
+                    <!-- Right: Credits Pill, My Store, Utility Icons & Profile -->
+                    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                      <div class="inline-flex items-center gap-1 pl-1.5 pr-0.5 py-0.5 rounded-full bg-slate-50 border border-slate-200/80">
+                        <span class="w-2.5 h-2.5 rounded-full bg-blue-100 text-[#2563EB] inline-flex items-center justify-center text-[6px] font-bold">✦</span>
+                        <span class="text-[6.5px] sm:text-[7.5px] font-bold text-slate-800">2000</span>
+                        <span class="px-1.5 py-0.5 rounded-full bg-[#2563EB] text-white text-[5.5px] sm:text-[6.5px] font-semibold">Upgrade</span>
+                      </div>
+                      <div class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-blue-200 bg-blue-50/40 text-[#2563EB] text-[6.5px] font-semibold">
+                        <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M3 9l1.5-5h15L21 9M4 9v10h16V9M9 19v-6h6v6" />
+                        </svg>
+                        <span>My Store</span>
+                      </div>
+                      <div class="flex items-center gap-1.5 text-slate-600">
+                        <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                          <circle cx="9" cy="20" r="1.5" /><circle cx="18" cy="20" r="1.5" /><path d="M2 3h3l2.4 11.2a1 1 0 0 0 1 .8h9.8a1 1 0 0 0 1-.8L21 7H6" />
+                        </svg>
+                        <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" />
+                        </svg>
+                        <div class="w-4 h-4 rounded-full border border-blue-400 bg-blue-50/50 flex items-center justify-center text-[5px] font-bold text-slate-800">
+                          vastu
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Upper 2-Column Workspace: Upload Dropzone + AI Living Room Simulation -->
+                  <div class="grid grid-cols-12 gap-2.5 sm:gap-3.5 px-3 sm:px-5 pt-3 sm:pt-4 pb-2">
+                    <!-- Left: Upload a photo of your room Dropzone -->
+                    <div class="col-span-5 rounded-xl border border-dashed border-blue-200 bg-[#F7F9FF] p-2.5 sm:p-3.5 flex flex-col items-center justify-center text-center" style="background-image: radial-gradient(rgba(37,99,235,0.12) 0.75px, transparent 0.75px); background-size: 8px 8px;">
+                      <div class="w-5 h-5 sm:w-6 sm:h-6 rounded-md bg-blue-100/90 text-[#2563EB] flex items-center justify-center mb-1.5">
+                        <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <rect x="3" y="3" width="18" height="18" rx="3" />
+                          <circle cx="8.5" cy="8.5" r="1.5" />
+                          <path d="M21 15l-5-5L5 21" />
+                        </svg>
+                      </div>
+                      <div class="text-[7px] sm:text-[8.5px] font-semibold text-slate-800 leading-tight mb-0.5">
+                        Upload a photo of your room
+                      </div>
+                      <div class="text-[5px] sm:text-[6px] text-slate-400 leading-tight mb-2">
+                        Get a realistic visualization of the product in your space
+                      </div>
+                      <div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#2563EB] text-white text-[6px] sm:text-[7px] font-medium shadow-sm mb-1.5">
+                        <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                          <circle cx="12" cy="13" r="4" />
+                        </svg>
+                        <span>Upload An Image</span>
+                      </div>
+                      <div class="text-[4.5px] sm:text-[5.5px] text-slate-400">
+                        Drag &amp; drop or tap to browse · PNG, JPG
+                      </div>
+                    </div>
+
+                    <!-- Right: AI Room Visualization Preview + "See how it works" -->
+                    <div class="col-span-7 flex flex-col">
+                      <!-- Sunlit Living Room Simulation with Cyan 3D AR Furniture & Shipping Boxes -->
+                      <div class="relative w-full aspect-[16/9] rounded-lg overflow-hidden border border-slate-200/80 shadow-sm bg-[#EAE2D9]">
+                        <svg class="w-full h-full object-cover" viewBox="0 0 420 236" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <defs>
+                            <linearGradient id="dydWallGrad" x1="0" y1="0" x2="420" y2="170" gradientUnits="userSpaceOnUse">
+                              <stop offset="0%" stop-color="#ECE4DB" />
+                              <stop offset="65%" stop-color="#E3D9CE" />
+                              <stop offset="100%" stop-color="#F5EFE8" />
+                            </linearGradient>
+                            <linearGradient id="dydFloorGrad" x1="210" y1="164" x2="210" y2="236" gradientUnits="userSpaceOnUse">
+                              <stop offset="0%" stop-color="#C9A581" />
+                              <stop offset="100%" stop-color="#B08963" />
+                            </linearGradient>
+                            <linearGradient id="dydCurtainGrad" x1="330" y1="0" x2="420" y2="170" gradientUnits="userSpaceOnUse">
+                              <stop offset="0%" stop-color="#D4C7B9" />
+                              <stop offset="50%" stop-color="#F7F3EE" />
+                              <stop offset="100%" stop-color="#DFD4C7" />
+                            </linearGradient>
+                            <radialGradient id="dydCyanChair" cx="0.38" cy="0.32" r="0.72">
+                              <stop offset="0%" stop-color="#67F8FF" />
+                              <stop offset="52%" stop-color="#00E5FF" />
+                              <stop offset="100%" stop-color="#00A8C6" />
+                            </radialGradient>
+                            <linearGradient id="dydCyanCubeTop" x1="0" y1="0" x2="1" y2="1">
+                              <stop offset="0%" stop-color="#7AF9FF" />
+                              <stop offset="100%" stop-color="#00E5FF" />
+                            </linearGradient>
+                            <linearGradient id="dydCyanCubeFront" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="0%" stop-color="#00D8F2" />
+                              <stop offset="100%" stop-color="#009BB8" />
+                            </linearGradient>
+                            <linearGradient id="dydSofaFabric" x1="170" y1="65" x2="365" y2="175" gradientUnits="userSpaceOnUse">
+                              <stop offset="0%" stop-color="#8A929E" />
+                              <stop offset="55%" stop-color="#6B7280" />
+                              <stop offset="100%" stop-color="#4B5563" />
+                            </linearGradient>
+                          </defs>
+
+                          <!-- Room Back Wall & Wainscoting -->
+                          <rect width="420" height="168" fill="url(#dydWallGrad)" />
+                          <line x1="0" y1="106" x2="420" y2="106" stroke="#D3C7B9" stroke-width="1.5" />
+                          <rect x="14" y="114" width="52" height="44" rx="2" stroke="#D6CBBF" stroke-width="1.2" />
+                          <rect x="150" y="114" width="54" height="44" rx="2" stroke="#D6CBBF" stroke-width="1.2" />
+
+                          <!-- Classic Wooden Door on Left -->
+                          <rect x="78" y="0" width="60" height="166" fill="#DDD2C6" stroke="#C7B9AA" stroke-width="1.5" />
+                          <rect x="86" y="12" width="44" height="78" rx="1.5" stroke="#C7B9AA" stroke-width="1.2" />
+                          <rect x="86" y="102" width="44" height="54" rx="1.5" stroke="#C7B9AA" stroke-width="1.2" />
+                          <circle cx="85" cy="96" r="3" fill="#B5945B" />
+
+                          <!-- Right Window & Soft Sheer Curtains -->
+                          <rect x="312" y="0" width="108" height="168" fill="url(#dydCurtainGrad)" />
+                          <path d="M312 0V168M326 0V168M342 0V168M384 0V168M402 0V168" stroke="#CFC2B4" stroke-width="1" opacity="0.6" />
+
+                          <!-- Warm Oak Hardwood Floor & Woven Area Rug -->
+                          <rect y="166" width="420" height="70" fill="url(#dydFloorGrad)" />
+                          <line x1="0" y1="184" x2="420" y2="184" stroke="#B68E68" stroke-width="0.8" opacity="0.55" />
+                          <line x1="0" y1="204" x2="420" y2="204" stroke="#B68E68" stroke-width="0.8" opacity="0.55" />
+                          <line x1="0" y1="222" x2="420" y2="222" stroke="#B68E68" stroke-width="0.8" opacity="0.55" />
+                          <polygon points="86,174 344,174 374,218 56,218" fill="#DFD7CD" stroke="#CFC5B9" stroke-width="1" />
+
+                          <!-- Modern Charcoal-Grey 3-Seater Sofa (Right) -->
+                          <ellipse cx="268" cy="182" rx="98" ry="11" fill="rgba(25,20,15,0.26)" />
+                          <!-- Sofa Backrest & Arms -->
+                          <rect x="176" y="72" width="174" height="62" rx="12" fill="url(#dydSofaFabric)" />
+                          <rect x="166" y="96" width="22" height="76" rx="8" fill="#5B626E" />
+                          <rect x="342" y="96" width="24" height="76" rx="8" fill="#525864" />
+                          <!-- Sofa Seat Cushions & Base -->
+                          <rect x="184" y="124" width="162" height="32" rx="6" fill="#78808C" />
+                          <line x1="238" y1="125" x2="238" y2="155" stroke="#4B5563" stroke-width="1.2" />
+                          <line x1="292" y1="125" x2="292" y2="155" stroke="#4B5563" stroke-width="1.2" />
+                          <rect x="180" y="152" width="172" height="18" rx="4" fill="#4B5563" />
+                          <rect x="186" y="170" width="7" height="10" rx="1.5" fill="#1F2937" />
+                          <rect x="338" y="170" width="7" height="10" rx="1.5" fill="#1F2937" />
+
+                          <!-- Cardboard Delivery Box 1 (Sitting on Sofa Cushion) -->
+                          <g transform="translate(264, 86)">
+                            <polygon points="0,10 26,2 50,10 24,18" fill="#CFA67E" />
+                            <polygon points="0,10 24,18 24,42 0,34" fill="#B88B60" />
+                            <polygon points="24,18 50,10 50,34 24,42" fill="#9E734B" />
+                            <line x1="12" y1="6" x2="36" y2="14" stroke="#E5C5A3" stroke-width="1.5" />
+                          </g>
+
+                          <!-- Cardboard Delivery Box 2 (On Floor Beside Sofa) -->
+                          <g transform="translate(242, 146)">
+                            <polygon points="0,10 24,3 48,10 24,17" fill="#CFA67E" />
+                            <polygon points="0,10 24,17 24,46 0,39" fill="#B5875C" />
+                            <polygon points="24,17 48,10 48,39 24,46" fill="#966B43" />
+                            <line x1="11" y1="6" x2="35" y2="13" stroke="#E5C5A3" stroke-width="1.5" />
+                          </g>
+
+                          <!-- AR-Placed Glowing Cyan Round Accent Armchair (Left) -->
+                          <ellipse cx="90" cy="186" rx="36" ry="8" fill="rgba(0,168,198,0.28)" />
+                          <path d="M52 138C52 110 68 96 90 96C112 96 128 110 128 138C128 166 116 184 90 184C64 184 52 166 52 138Z" fill="url(#dydCyanChair)" />
+                          <path d="M62 142C62 128 74 122 90 122C106 122 118 128 118 142C118 152 106 158 90 158C74 158 62 152 62 142Z" fill="#00B8D4" opacity="0.55" />
+
+                          <!-- AR-Placed Glowing Cyan Ottoman Cube 1 (Back Left) -->
+                          <g transform="translate(154, 152)">
+                            <polygon points="0,7 17,2 34,7 17,12" fill="url(#dydCyanCubeTop)" />
+                            <polygon points="0,7 17,12 17,36 0,31" fill="url(#dydCyanCubeFront)" />
+                            <polygon points="17,12 34,7 34,31 17,36" fill="#00A6C4" />
+                          </g>
+
+                          <!-- AR-Placed Glowing Cyan Ottoman Cube 2 (Foreground Interactive Target) -->
+                          <g transform="translate(192, 158)">
+                            <ellipse cx="20" cy="43" rx="22" ry="5" fill="rgba(0,168,198,0.3)" />
+                            <polygon points="0,8 20,2 40,8 20,14" fill="url(#dydCyanCubeTop)" />
+                            <polygon points="0,8 20,14 20,42 0,36" fill="url(#dydCyanCubeFront)" />
+                            <polygon points="20,14 40,8 40,36 20,42" fill="#009CB8" />
+                          </g>
+
+                          <!-- Crisp White Interactive Mouse Cursor Arrow Clicking Cyan Cube -->
+                          <g transform="translate(210, 174)">
+                            <polygon points="0,0 0,20 5,15 9,23 12,21 8,13 15,13" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3" stroke-linejoin="round" />
+                          </g>
+                        </svg>
+                      </div>
+
+                      <!-- "See how it works" 3-Step Strip -->
+                      <div class="pt-2">
+                        <div class="text-[7px] sm:text-[8.5px] font-bold text-slate-800 mb-1">
+                          See how it works
+                        </div>
+                        <div class="flex items-center justify-between gap-1 text-[5px] sm:text-[6px] text-slate-500">
+                          <span class="inline-flex items-center gap-1 whitespace-nowrap">
+                            <svg class="w-2.5 h-2.5 text-[#2563EB] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                              <rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="12" cy="12" r="3" />
+                            </svg>
+                            <span>Upload a photo</span>
+                          </span>
+                          <span class="inline-flex items-center gap-1 whitespace-nowrap">
+                            <svg class="w-2.5 h-2.5 text-[#2563EB] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                              <path d="M4 4l7 16 2.5-6.5L20 11 4 4z" />
+                            </svg>
+                            <span>Choose a product</span>
+                          </span>
+                          <span class="inline-flex items-center gap-1 truncate">
+                            <svg class="w-2.5 h-2.5 text-[#2563EB] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" />
+                            </svg>
+                            <span class="truncate">Get realistic visualization in second</span>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Middle Section: "Try Our Demo Rooms" 5-Card Row -->
+                  <div class="px-3 sm:px-5 py-2.5 text-center">
+                    <div class="text-[8.5px] sm:text-[10.5px] font-bold text-slate-800 mb-2.5">
+                      Try Our Demo Rooms
+                    </div>
+                    <div class="grid grid-cols-5 gap-1.5 sm:gap-2 max-w-[90%] mx-auto">
+                      <!-- 1. Living Room -->
+                      <div class="rounded-lg bg-white border border-slate-100 shadow-[0_2px_8px_rgba(15,23,42,0.06)] py-2 px-1 flex flex-col items-center">
+                        <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gradient-to-br from-blue-100 to-blue-50 flex items-center justify-center text-[#2563EB] mb-1">
+                          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3M2 11h20v6H2v-6zM5 17v2M19 17v2" />
+                          </svg>
+                        </div>
+                        <span class="text-[5.5px] sm:text-[6.5px] font-semibold text-slate-700 whitespace-nowrap">Living Room</span>
+                      </div>
+
+                      <!-- 2. Bedroom -->
+                      <div class="rounded-lg bg-white border border-slate-100 shadow-[0_2px_8px_rgba(15,23,42,0.06)] py-2 px-1 flex flex-col items-center">
+                        <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gradient-to-br from-emerald-100 to-emerald-50 flex items-center justify-center text-emerald-600 mb-1">
+                          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path d="M3 7v11M21 11v7M3 14h18M5 11h6v3H5v-3z" />
+                          </svg>
+                        </div>
+                        <span class="text-[5.5px] sm:text-[6.5px] font-semibold text-slate-700 whitespace-nowrap">Bedroom</span>
+                      </div>
+
+                      <!-- 3. Dining Room -->
+                      <div class="rounded-lg bg-white border border-slate-100 shadow-[0_2px_8px_rgba(15,23,42,0.06)] py-2 px-1 flex flex-col items-center">
+                        <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gradient-to-br from-orange-100 to-orange-50 flex items-center justify-center text-orange-500 mb-1">
+                          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path d="M7 3v7a2 2 0 0 0 4 0V3M9 12v9M16 3v18M16 3a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3" />
+                          </svg>
+                        </div>
+                        <span class="text-[5.5px] sm:text-[6.5px] font-semibold text-slate-700 whitespace-nowrap">Dining Room</span>
+                      </div>
+
+                      <!-- 4. Kitchen -->
+                      <div class="rounded-lg bg-white border border-slate-100 shadow-[0_2px_8px_rgba(15,23,42,0.06)] py-2 px-1 flex flex-col items-center">
+                        <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gradient-to-br from-violet-100 to-violet-50 flex items-center justify-center text-violet-600 mb-1">
+                          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <rect x="6" y="3" width="12" height="18" rx="2" /><line x1="6" y1="10" x2="18" y2="10" /><line x1="9" y1="6.5" x2="9" y2="8" /><line x1="9" y1="13" x2="9" y2="16" />
+                          </svg>
+                        </div>
+                        <span class="text-[5.5px] sm:text-[6.5px] font-semibold text-slate-700 whitespace-nowrap">Kitchen</span>
+                      </div>
+
+                      <!-- 5. Office -->
+                      <div class="rounded-lg bg-white border border-slate-100 shadow-[0_2px_8px_rgba(15,23,42,0.06)] py-2 px-1 flex flex-col items-center">
+                        <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gradient-to-br from-amber-100 to-amber-50 flex items-center justify-center text-amber-600 mb-1">
+                          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <rect x="4" y="4" width="16" height="10" rx="1.5" /><path d="M8 20h8M12 14v6" />
+                          </svg>
+                        </div>
+                        <span class="text-[5.5px] sm:text-[6.5px] font-semibold text-slate-700 whitespace-nowrap">Office</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Bottom Section: "Your History" Preview Strip -->
+                  <div class="px-3 sm:px-5 pt-2">
+                    <div class="rounded-t-xl bg-[#F4F5F7] border-t border-x border-slate-200/70 px-2.5 sm:px-3 pt-2 pb-0">
+                      <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-[7px] sm:text-[8.5px] font-bold text-slate-800">Your History</span>
+                        <span class="text-[6px] sm:text-[7px] font-semibold text-[#2563EB]">See All →</span>
+                      </div>
+                      <div class="grid grid-cols-4 gap-1.5 sm:gap-2">
+                        <div class="h-7 sm:h-9 rounded-t-md bg-gradient-to-br from-[#D8CBB8] via-[#B8A58E] to-[#4A3F35] overflow-hidden border-t border-x border-black/5"></div>
+                        <div class="h-7 sm:h-9 rounded-t-md bg-gradient-to-br from-[#F3EFEA] via-[#E5DDD3] to-[#C8B9A6] overflow-hidden border-t border-x border-black/5"></div>
+                        <div class="h-7 sm:h-9 rounded-t-md bg-gradient-to-br from-[#EFECE6] via-[#D9D2C5] to-[#8C7B6B] overflow-hidden border-t border-x border-black/5"></div>
+                        <div class="h-7 sm:h-9 rounded-t-md bg-gradient-to-br from-[#F6F3EE] via-[#E2D9CE] to-[#B5A391] overflow-hidden border-t border-x border-black/5"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modular Portfolio Expansion Slots Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Slot 02 -->
+          <div class="reveal-up rounded-2xl border border-dashed border-white/15 bg-white/[0.015] p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-white/30 transition-colors">
+            <div>
+              <div class="font-mono text-[11px] tracking-[0.16em] uppercase text-dimmed mb-2">
+                02 / AI VENTURES
+              </div>
+              <h4 class="font-display font-semibold text-xl text-silver">
+                Next-Gen Intelligent Product
+              </h4>
+            </div>
+            <span class="self-start sm:self-center inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-[11px] tracking-[0.12em] uppercase bg-white/[0.04] border border-white/10 text-muted">
+              <span class="w-1.5 h-1.5 rounded-full bg-royal"></span>
+              In Stealth / R&amp;D
+            </span>
+          </div>
+
+          <!-- Slot 03 -->
+          <div class="reveal-up reveal-delay-1 rounded-2xl border border-dashed border-white/15 bg-white/[0.015] p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-white/30 transition-colors">
+            <div>
+              <div class="font-mono text-[11px] tracking-[0.16em] uppercase text-dimmed mb-2">
+                03 / INNOVATION LAB
+              </div>
+              <h4 class="font-display font-semibold text-xl text-silver">
+                Future Venture Pipeline
+              </h4>
+            </div>
+            <span class="self-start sm:self-center inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-[11px] tracking-[0.12em] uppercase bg-white/[0.04] border border-white/10 text-muted">
+              <span class="w-1.5 h-1.5 rounded-full bg-silver/60"></span>
+              Research Phase
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 05 — OUR APPROACH (#approach)
+         =================================================================== -->
+    <section id="approach" data-section="approach" class="relative py-24 md:py-36 px-5 md:px-10 lg:px-12">
+      <div class="max-w-[1280px] mx-auto">
+        <!-- Section Header -->
+        <div class="max-w-2xl mb-16 md:mb-20">
+          <div class="reveal-up font-mono text-xs uppercase tracking-eyebrow text-silver/80 mb-4">
+            04 / HOW WE BUILD
+          </div>
+          <h2 class="reveal-up reveal-delay-1 font-display font-semibold text-3xl sm:text-5xl lg:text-[52px] leading-[1.08] tracking-tightest hero-headline-gradient mb-5">
+            From Vision to Reality.
+          </h2>
+          <p class="reveal-up reveal-delay-2 text-[15px] sm:text-base text-muted leading-[1.65]">
+            Our approach combines research, engineering, design, and commercial thinking to transform ambitious ideas into meaningful technological products.
+          </p>
+        </div>
+
+        <!-- 4 Horizontal Columns with Animated Progressive Connector Line -->
+        <div class="relative">
+          <!-- Desktop Horizontal Connecting Track -->
+          <div class="hidden lg:block absolute top-[22px] left-0 right-0 h-[1px] bg-white/10">
+            <div id="approach-progress-bar" class="h-full bg-gradient-to-r from-royal via-white to-silver transition-all duration-500 ease-out" style="width: 25%;"></div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
+            <!-- Step 01: Discover -->
+            <div data-approach-step="0" class="approach-step-card reveal-up group cursor-default">
+              <div class="flex items-center gap-4 mb-6">
+                <span class="relative z-10 inline-flex items-center justify-center w-11 h-11 rounded-full bg-obsidian border border-royal/80 font-mono text-xs font-semibold text-white shadow-[0_0_20px_rgba(29,99,237,0.35)] group-hover:bg-royal transition-colors">
+                  01
+                </span>
+                <div class="lg:hidden flex-1 h-[1px] bg-white/10"></div>
+              </div>
+              <h3 class="font-display font-semibold text-2xl text-white mb-3 group-hover:text-silver transition-colors">
+                Discover
+              </h3>
+              <p class="text-muted text-[15px] leading-[1.65]">
+                Identify meaningful challenges, market opportunities, and unmet human needs.
+              </p>
+            </div>
+
+            <!-- Step 02: Engineer -->
+            <div data-approach-step="1" class="approach-step-card reveal-up reveal-delay-1 group cursor-default">
+              <div class="flex items-center gap-4 mb-6">
+                <span class="relative z-10 inline-flex items-center justify-center w-11 h-11 rounded-full bg-obsidian border border-white/20 font-mono text-xs font-semibold text-silver group-hover:border-royal group-hover:bg-royal group-hover:text-white transition-colors">
+                  02
+                </span>
+                <div class="lg:hidden flex-1 h-[1px] bg-white/10"></div>
+              </div>
+              <h3 class="font-display font-semibold text-2xl text-white mb-3 group-hover:text-silver transition-colors">
+                Engineer
+              </h3>
+              <p class="text-muted text-[15px] leading-[1.65]">
+                Transform ideas into intelligent technological solutions through research, experimentation, and engineering.
+              </p>
+            </div>
+
+            <!-- Step 03: Build -->
+            <div data-approach-step="2" class="approach-step-card reveal-up reveal-delay-2 group cursor-default">
+              <div class="flex items-center gap-4 mb-6">
+                <span class="relative z-10 inline-flex items-center justify-center w-11 h-11 rounded-full bg-obsidian border border-white/20 font-mono text-xs font-semibold text-silver group-hover:border-royal group-hover:bg-royal group-hover:text-white transition-colors">
+                  03
+                </span>
+                <div class="lg:hidden flex-1 h-[1px] bg-white/10"></div>
+              </div>
+              <h3 class="font-display font-semibold text-2xl text-white mb-3 group-hover:text-silver transition-colors">
+                Build
+              </h3>
+              <p class="text-muted text-[15px] leading-[1.65]">
+                Develop intuitive, scalable, and reliable products designed for real-world adoption.
+              </p>
+            </div>
+
+            <!-- Step 04: Scale -->
+            <div data-approach-step="3" class="approach-step-card reveal-up reveal-delay-3 group cursor-default">
+              <div class="flex items-center gap-4 mb-6">
+                <span class="relative z-10 inline-flex items-center justify-center w-11 h-11 rounded-full bg-obsidian border border-white/20 font-mono text-xs font-semibold text-silver group-hover:border-royal group-hover:bg-royal group-hover:text-white transition-colors">
+                  04
+                </span>
+                <div class="lg:hidden flex-1 h-[1px] bg-white/10"></div>
+              </div>
+              <h3 class="font-display font-semibold text-2xl text-white mb-3 group-hover:text-silver transition-colors">
+                Scale
+              </h3>
+              <p class="text-muted text-[15px] leading-[1.65]">
+                Introduce innovative products to global markets and continuously improve their impact.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 06 — OUR VISION (#vision)
+         =================================================================== -->
+    <section id="vision" data-section="vision" class="relative min-h-[85vh] flex flex-col items-center justify-center py-28 md:py-40 px-5 md:px-10 lg:px-12 text-center">
+      <div class="max-w-[1280px] mx-auto flex flex-col items-center">
+        <!-- Section Index Tag -->
+        <div class="reveal-up font-mono text-xs uppercase tracking-eyebrow text-silver/80 mb-6">
+          05 / OUR VISION
+        </div>
+
+        <!-- Oversized Centered Brand Statement -->
+        <h2 class="reveal-up reveal-delay-1 font-display font-semibold text-4xl sm:text-6xl lg:text-[72px] leading-[1.06] tracking-tightest hero-headline-gradient max-w-4xl mb-10">
+          The future is not predicted.<br />
+          It's engineered.
+        </h2>
+
+        <!-- 4 Exact Vision Paragraphs -->
+        <div class="reveal-up reveal-delay-2 max-w-[660px] space-y-5 text-[15px] sm:text-[17px] leading-[1.7] text-silver/90">
+          <p>
+            We envision a world where artificial intelligence becomes a natural extension of human capabilities.
+          </p>
+          <p>
+            Our vision is to create technologies that make complex experiences simpler, smarter, and more accessible.
+          </p>
+          <p class="text-muted">
+            We believe that the next generation of innovation will emerge from the connection between artificial intelligence, human creativity, and advanced engineering.
+          </p>
+          <p class="font-medium text-white pt-1">
+            At Zenith Labs, we are building toward that future — one product at a time.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 07 — OUR VALUES (#values)
+         =================================================================== -->
+    <section id="values" data-section="values" class="relative py-24 md:py-36 px-5 md:px-10 lg:px-12">
+      <div class="max-w-[1280px] mx-auto">
+        <!-- Section Header -->
+        <div class="max-w-2xl mb-14 md:mb-16">
+          <div class="reveal-up font-mono text-xs uppercase tracking-eyebrow text-silver/80 mb-4">
+            06 / WHAT DRIVES US
+          </div>
+          <h2 class="reveal-up reveal-delay-1 font-display font-semibold text-3xl sm:text-5xl lg:text-[52px] leading-[1.08] tracking-tightest hero-headline-gradient">
+            Built on Principles.<br />Driven by Curiosity.
+          </h2>
+        </div>
+
+        <!-- 3x2 Minimalist Hairline Grid -->
+        <div class="reveal-up grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-white/10 bg-obsidian/70 backdrop-blur-md">
+          <!-- Value 01 -->
+          <div class="value-cell border-r border-b border-white/10 p-8 sm:p-10 group">
+            <div class="font-mono text-xs tracking-[0.16em] text-dimmed group-hover:text-white transition-colors mb-6">01</div>
+            <h3 class="font-display font-semibold text-xl sm:text-2xl text-white mb-3">
+              Innovation
+            </h3>
+            <p class="text-muted text-[15px] leading-[1.65]">
+              Challenging conventional thinking and exploring new possibilities.
+            </p>
+          </div>
+
+          <!-- Value 02 -->
+          <div class="value-cell border-r border-b border-white/10 p-8 sm:p-10 group">
+            <div class="font-mono text-xs tracking-[0.16em] text-dimmed group-hover:text-white transition-colors mb-6">02</div>
+            <h3 class="font-display font-semibold text-xl sm:text-2xl text-white mb-3">
+              Excellence
+            </h3>
+            <p class="text-muted text-[15px] leading-[1.65]">
+              Maintaining high standards in engineering, design, and execution.
+            </p>
+          </div>
+
+          <!-- Value 03 -->
+          <div class="value-cell border-r border-b border-white/10 p-8 sm:p-10 group">
+            <div class="font-mono text-xs tracking-[0.16em] text-dimmed group-hover:text-white transition-colors mb-6">03</div>
+            <h3 class="font-display font-semibold text-xl sm:text-2xl text-white mb-3">
+              Curiosity
+            </h3>
+            <p class="text-muted text-[15px] leading-[1.65]">
+              Continuously questioning, learning, and experimenting.
+            </p>
+          </div>
+
+          <!-- Value 04 -->
+          <div class="value-cell border-r border-b border-white/10 p-8 sm:p-10 group">
+            <div class="font-mono text-xs tracking-[0.16em] text-dimmed group-hover:text-white transition-colors mb-6">04</div>
+            <h3 class="font-display font-semibold text-xl sm:text-2xl text-white mb-3">
+              Human-Centered Technology
+            </h3>
+            <p class="text-muted text-[15px] leading-[1.65]">
+              Developing technology that serves meaningful human needs.
+            </p>
+          </div>
+
+          <!-- Value 05 -->
+          <div class="value-cell border-r border-b border-white/10 p-8 sm:p-10 group">
+            <div class="font-mono text-xs tracking-[0.16em] text-dimmed group-hover:text-white transition-colors mb-6">05</div>
+            <h3 class="font-display font-semibold text-xl sm:text-2xl text-white mb-3">
+              Long-Term Thinking
+            </h3>
+            <p class="text-muted text-[15px] leading-[1.65]">
+              Building sustainable products designed to evolve over time.
+            </p>
+          </div>
+
+          <!-- Value 06 -->
+          <div class="value-cell border-r border-b border-white/10 p-8 sm:p-10 group">
+            <div class="font-mono text-xs tracking-[0.16em] text-dimmed group-hover:text-white transition-colors mb-6">06</div>
+            <h3 class="font-display font-semibold text-xl sm:text-2xl text-white mb-3">
+              Impact
+            </h3>
+            <p class="text-muted text-[15px] leading-[1.65]">
+              Creating technology that delivers measurable real-world value.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 08 — PARTNERSHIPS & CONTACT (#contact)
+         =================================================================== -->
+    <section id="contact" data-section="contact" class="relative py-24 md:py-36 px-5 md:px-10 lg:px-12">
+      <div class="max-w-[1280px] mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <!-- Left Column: Collaboration Narrative -->
+          <div class="lg:col-span-5">
+            <div class="reveal-up font-mono text-xs uppercase tracking-eyebrow text-silver/80 mb-4">
+              07 / CONNECT WITH US
+            </div>
+            <h2 class="reveal-up reveal-delay-1 font-display font-semibold text-3xl sm:text-5xl lg:text-[50px] leading-[1.08] tracking-tightest hero-headline-gradient mb-6">
+              Let's Build<br />What's Next.
+            </h2>
+            <div class="reveal-up reveal-delay-2 space-y-5 text-[15px] sm:text-[16px] leading-[1.68] text-muted">
+              <p class="text-silver">
+                Great ideas become extraordinary when the right people come together.
+              </p>
+              <p>
+                We welcome opportunities to connect with technology partners, investors, researchers, businesses, and talented individuals who share our vision for the future.
+              </p>
+            </div>
+
+            <!-- Corporate Entity Metadata -->
+            <div class="reveal-up reveal-delay-3 mt-10 pt-8 border-t border-white/10 space-y-3 font-mono text-xs text-dimmed">
+              <div class="flex items-center justify-between">
+                <span>ENTITY</span>
+                <span class="text-silver">ZENITH LABS LTD.</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span>CLASSIFICATION</span>
+                <span class="text-silver">AI PRODUCT &amp; TECHNOLOGY COMPANY</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span>FLAGSHIP VENTURE</span>
+                <span class="text-white">DYD — DESIGN YOUR DREAM</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Glass Contact Form -->
+          <div class="lg:col-span-7">
+            <div class="reveal-up glass-surface rounded-3xl p-6 sm:p-10 lg:p-12">
+              <h3 class="font-display font-semibold text-2xl sm:text-[28px] text-white mb-2">
+                Connect with Zenith Labs
+              </h3>
+              <p class="text-sm text-muted mb-8">
+                Complete the brief below and our leadership or venture team will respond directly.
+              </p>
+
+              <!-- Interactive Contact Form -->
+              <form id="zenith-contact-form" novalidate class="space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <!-- Full Name -->
+                  <div>
+                    <label for="contact-name" class="block font-mono text-[11px] uppercase tracking-[0.14em] text-silver mb-2">
+                      Full Name <span class="text-royal">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="contact-name"
+                      name="fullName"
+                      required
+                      placeholder="Your name"
+                      class="zenith-input w-full rounded-lg px-4 py-3 text-sm"
+                    />
+                    <p id="error-name" class="hidden text-xs text-rose-400 mt-1.5">Please enter your full name.</p>
+                  </div>
+
+                  <!-- Work Email -->
+                  <div>
+                    <label for="contact-email" class="block font-mono text-[11px] uppercase tracking-[0.14em] text-silver mb-2">
+                      Work Email <span class="text-royal">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      id="contact-email"
+                      name="workEmail"
+                      required
+                      placeholder="you@company.com"
+                      class="zenith-input w-full rounded-lg px-4 py-3 text-sm"
+                    />
+                    <p id="error-email" class="hidden text-xs text-rose-400 mt-1.5">Please enter a valid work email address.</p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <!-- Company -->
+                  <div>
+                    <label for="contact-company" class="block font-mono text-[11px] uppercase tracking-[0.14em] text-silver mb-2">
+                      Company
+                    </label>
+                    <input
+                      type="text"
+                      id="contact-company"
+                      name="company"
+                      placeholder="Company name"
+                      class="zenith-input w-full rounded-lg px-4 py-3 text-sm"
+                    />
+                  </div>
+
+                  <!-- Nature of Inquiry (All 6 Categories) -->
+                  <div>
+                    <label for="contact-inquiry" class="block font-mono text-[11px] uppercase tracking-[0.14em] text-silver mb-2">
+                      Nature of Inquiry
+                    </label>
+                    <select id="contact-inquiry" name="natureOfInquiry" class="zenith-input w-full rounded-lg px-4 py-3 text-sm pr-10 cursor-pointer">
+                      <option value="Business Partnerships" selected>Business Partnerships</option>
+                      <option value="Investment Opportunities">Investment Opportunities</option>
+                      <option value="Technology Collaboration">Technology Collaboration</option>
+                      <option value="Careers">Careers</option>
+                      <option value="Media & Press">Media &amp; Press</option>
+                      <option value="General Inquiries">General Inquiries</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Message -->
+                <div>
+                  <label for="contact-message" class="block font-mono text-[11px] uppercase tracking-[0.14em] text-silver mb-2">
+                    Message <span class="text-royal">*</span>
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows="4"
+                    required
+                    placeholder="Tell us about your idea..."
+                    class="zenith-input w-full rounded-lg px-4 py-3 text-sm min-h-[124px]"
+                  ></textarea>
+                  <p id="error-message" class="hidden text-xs text-rose-400 mt-1.5">Please share a brief message about your inquiry.</p>
+                </div>
+
+                <!-- Submit CTA Button -->
+                <div class="pt-2">
+                  <button
+                    type="submit"
+                    id="contact-submit-btn"
+                    class="btn-royal-primary w-full py-3.5 px-6 font-display font-medium text-sm sm:text-[15px] flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <span id="contact-submit-text">Get in Touch</span>
+                    <span id="contact-submit-icon" aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </form>
+
+              <!-- Success Confirmation State -->
+              <div id="contact-success-state" class="hidden py-10 text-center">
+                <div class="w-12 h-12 rounded-full bg-emeraldglow/15 border border-emeraldglow/40 flex items-center justify-center mx-auto mb-5 text-emeraldglow">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <div class="font-mono text-xs uppercase tracking-eyebrow text-emeraldglow mb-2">
+                  TRANSMISSION RECEIVED
+                </div>
+                <h4 class="font-display font-semibold text-2xl text-white mb-3">
+                  Inquiry Sent to Zenith Labs
+                </h4>
+                <p class="text-muted text-[15px] max-w-md mx-auto leading-[1.65] mb-8">
+                  Thank you for reaching out. Our team at Zenith Labs will review your inquiry and respond shortly.
+                </p>
+                <button type="button" id="contact-reset-btn" class="btn-nav-contact px-6 py-2.5 text-sm font-medium text-white cursor-pointer">
+                  Send Another Message
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 09 — FOOTER
+         =================================================================== -->
+    <footer class="relative bg-obsidian border-t border-white/10 pt-16 sm:pt-20 pb-10 px-5 md:px-10 lg:px-12">
+      <div class="max-w-[1280px] mx-auto">
+        <!-- Top 4-Column Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-16">
+          <!-- Col 1: Brand Identity -->
+          <div class="lg:col-span-5">
+            <a href="#hero" class="inline-block font-display font-bold text-[18px] tracking-[-0.02em] text-white mb-3">
+              Zenith Labs
+            </a>
+            <p class="text-muted text-sm max-w-xs leading-relaxed">
+              Building Intelligence. Shaping Tomorrow.
+            </p>
+          </div>
+
+          <!-- Col 2: Company -->
+          <div class="lg:col-span-3">
+            <h4 class="font-mono text-xs uppercase tracking-eyebrow text-silver mb-5">Company</h4>
+            <ul class="space-y-3 text-sm text-muted">
+              <li><a href="#about" class="hover:text-white transition-colors">About Us</a></li>
+              <li><a href="#technology" class="hover:text-white transition-colors">Our Technology</a></li>
+              <li><a href="#vision" class="hover:text-white transition-colors">Our Vision</a></li>
+              <li>
+                <button type="button" id="footer-careers-btn" class="hover:text-white transition-colors cursor-pointer text-left">
+                  Careers
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Col 3: Ventures -->
+          <div class="lg:col-span-2">
+            <h4 class="font-mono text-xs uppercase tracking-eyebrow text-silver mb-5">Ventures</h4>
+            <ul class="space-y-3 text-sm text-muted">
+              <li>
+                <button type="button" id="footer-dyd-btn" class="hover:text-white transition-colors cursor-pointer inline-flex items-center gap-1">
+                  <span>DYD</span>
+                  <span class="text-xs">↗</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Col 4: Connect -->
+          <div class="lg:col-span-2">
+            <h4 class="font-mono text-xs uppercase tracking-eyebrow text-silver mb-5">Connect</h4>
+            <ul class="space-y-3 text-sm text-muted">
+              <li>
+                <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors inline-flex items-center gap-1">
+                  <span>LinkedIn</span>
+                  <span class="text-xs">↗</span>
+                </a>
+              </li>
+              <li><a href="#contact" class="hover:text-white transition-colors">Contact Us</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bottom Legal Bar -->
+        <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-dimmed">
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-3">
+            <button type="button" data-legal="privacy" class="legal-modal-trigger hover:text-white transition-colors cursor-pointer">Privacy Policy</button>
+            <span>·</span>
+            <button type="button" data-legal="terms" class="legal-modal-trigger hover:text-white transition-colors cursor-pointer">Terms of Use</button>
+            <span>·</span>
+            <button type="button" data-legal="accessibility" class="legal-modal-trigger hover:text-white transition-colors cursor-pointer">Accessibility</button>
+          </div>
+          <div>
+            © 2026 Zenith Labs Ltd. All rights reserved.
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =====================================================================
+       INTERACTIVE MODAL: PAGE 02 — DYD VENTURE DETAIL VIEW
+       ===================================================================== -->
+  <div id="dyd-modal" role="dialog" aria-modal="true" aria-labelledby="dyd-modal-title" class="fixed inset-0 z-[1500] hidden items-center justify-center p-4 sm:p-6 md:p-10 bg-obsidian/85 backdrop-blur-2xl overflow-y-auto">
+    <div class="glass-surface relative w-full max-w-4xl rounded-3xl p-6 sm:p-10 lg:p-12 my-auto border border-white/15">
+      <div class="flex items-center justify-between gap-4 pb-6 mb-8 border-b border-white/10">
+        <button type="button" id="close-dyd-modal-btn" class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-silver hover:text-white cursor-pointer">
+          <span>← Back to Zenith Labs</span>
+        </button>
+        <span class="status-pill-badge px-3 py-1 rounded-full font-mono text-[11px] tracking-[0.15em] text-silver">
+          01 / FLAGSHIP VENTURE
+        </span>
+      </div>
+
+      <div class="mb-8">
+        <h3 id="dyd-modal-title" class="font-display font-semibold text-3xl sm:text-5xl tracking-tight hero-headline-gradient mb-3">
+          DYD — Design Your Dream
+        </h3>
+        <p class="font-display text-lg sm:text-xl text-silver mb-5">
+          Reimagining the way people shop for their homes.
+        </p>
+        <p class="text-muted text-[15px] leading-[1.68] max-w-3xl">
+          DYD is an AI-powered visualization platform that enables customers to experience real products in their own spaces before making a purchase. By combining artificial intelligence, computer vision, 3D visualization, and augmented reality, DYD bridges the gap between digital shopping and physical reality.
+        </p>
+      </div>
+
+      <!-- 4 Core Technology Pillars Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-9">
+        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5">
+          <div class="font-mono text-[11px] text-silver uppercase tracking-wider mb-1.5">PILLAR 01</div>
+          <h4 class="font-display font-semibold text-lg text-white mb-1.5">Artificial Intelligence</h4>
+          <p class="text-sm text-muted leading-relaxed">Spatial design intelligence and automated interior styling recommendations tailored to room context.</p>
+        </div>
+        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5">
+          <div class="font-mono text-[11px] text-silver uppercase tracking-wider mb-1.5">PILLAR 02</div>
+          <h4 class="font-display font-semibold text-lg text-white mb-1.5">Retail Technology</h4>
+          <p class="text-sm text-muted leading-relaxed">Direct integration of real-world commercial furniture &amp; decor catalogs into an interactive 3D environment.</p>
+        </div>
+        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5">
+          <div class="font-mono text-[11px] text-silver uppercase tracking-wider mb-1.5">PILLAR 03</div>
+          <h4 class="font-display font-semibold text-lg text-white mb-1.5">Computer Vision</h4>
+          <p class="text-sm text-muted leading-relaxed">Precision room dimension sensing, surface recognition, and real-time environmental lighting calibration.</p>
+        </div>
+        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5">
+          <div class="font-mono text-[11px] text-silver uppercase tracking-wider mb-1.5">PILLAR 04</div>
+          <h4 class="font-display font-semibold text-lg text-white mb-1.5">Augmented Reality</h4>
+          <p class="text-sm text-muted leading-relaxed">True-to-scale (1:1) virtual product placement allowing confident purchasing decisions in physical spaces.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/10">
+        <button type="button" id="inquire-dyd-btn" class="btn-royal-primary px-6 py-3 text-sm font-medium cursor-pointer">
+          Partner / Inquire About DYD
+        </button>
+        <button type="button" id="close-dyd-modal-bottom" class="text-xs font-mono uppercase tracking-wider text-muted hover:text-white cursor-pointer">
+          Close Preview [ESC]
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       INTERACTIVE MODAL: PAGE 03 — LEGAL & COMPLIANCE READER
+       ===================================================================== -->
+  <div id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" class="fixed inset-0 z-[1500] hidden items-center justify-center p-4 sm:p-6 bg-obsidian/85 backdrop-blur-2xl">
+    <div class="glass-surface relative w-full max-w-2xl rounded-3xl p-6 sm:p-10 border border-white/15">
+      <div class="flex items-center justify-between pb-4 mb-6 border-b border-white/10">
+        <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-silver">ZENITH LABS LTD. // COMPLIANCE</span>
+        <button type="button" id="close-legal-modal-btn" class="text-silver hover:text-white p-1 cursor-pointer" aria-label="Close Legal Document">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <h3 id="legal-modal-title" class="font-display font-semibold text-2xl sm:text-3xl text-white mb-2">Privacy Policy</h3>
+      <div class="font-mono text-xs text-dimmed mb-5">Effective Date: 2026</div>
+      <div id="legal-modal-body" class="text-sm sm:text-[15px] text-silver/85 space-y-4 leading-relaxed max-h-[55vh] overflow-y-auto pr-2"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: THREE.JS SCULPTURAL LIQUID-CHROME RIBBON KNOT & INTERACTIONS
+       ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+         1. APPLICATION STATE & ACCESSIBILITY PREFERENCES
+         ------------------------------------------------------------------- */
+      const prefersReducedMotion =
+        typeof window !== 'undefined' &&
+        window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const appState = {
+        reducedMotion: Boolean(prefersReducedMotion),
+        activeSection: 'hero',
+        hoveredTech: null,
+        hoveredApproachStep: null,
+        mouseX: 0,
+        mouseY: 0,
+        targetMouseX: 0,
+        targetMouseY: 0,
+      };
+
+      if (appState.reducedMotion) {
+        document.body.classList.add('reduced-motion');
+      }
+
+      /* -------------------------------------------------------------------
+         2. THREE.JS SCULPTURAL IRIDESCENT LIQUID-METAL SWIRLED SPHERE
+         ------------------------------------------------------------------- */
+      let scene, camera, renderer, sculptureGroup;
+      let liquidSphereMesh, rimGlowLight, magentaAccentLight, cobaltAccentLight;
+      const customShaderUniforms = {
+        uTime: { value: 0 },
+        uMotionScale: { value: appState.reducedMotion ? 0.0 : 1.0 },
+        uHoverBoost: { value: 0.0 },
+      };
+
+      const target3D = {
+        posX: 2.15,
+        posY: -0.02,
+        posZ: 0,
+        scale: 1.0,
+        rotOffsetX: 0.14,
+        rotOffsetY: -0.28,
+        rotOffsetZ: -0.08,
+        opacity: 1.0,
+      };
+
+      const current3D = {
+        posX: 2.15,
+        posY: -0.02,
+        posZ: 0,
+        scale: 1.0,
+        rotOffsetX: 0.14,
+        rotOffsetY: -0.28,
+        rotOffsetZ: -0.08,
+        opacity: 1.0,
+      };
+
+      /**
+       * Paints a custom 1024x512 equirectangular studio reflection map and processes
+       * it through PMREMGenerator so MeshPhysicalMaterial renders exact iridescent
+       * magenta/violet crests on the upper-left, electric cobalt/royal blue bands
+       * on the right & lower-right, crisp white-lavender specular streaks, and deep
+       * obsidian-indigo crevices matching the reference image.
+       */
+      function createIridescentStudioEnvMap(webglRenderer) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1024;
+        canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+
+        // Deep obsidian-indigo base for rich dark shadow contrast inside folds
+        ctx.fillStyle = '#04020E';
+        ctx.fillRect(0, 0, 1024, 512);
+
+        // Ambient violet-indigo hemisphere gradient
+        const baseGrad = ctx.createLinearGradient(0, 0, 1024, 512);
+        baseGrad.addColorStop(0.0, 'rgba(46, 16, 101, 0.72)');
+        baseGrad.addColorStop(0.45, 'rgba(15, 23, 66, 0.55)');
+        baseGrad.addColorStop(0.75, 'rgba(30, 27, 75, 0.65)');
+        baseGrad.addColorStop(1.0, 'rgba(46, 16, 101, 0.72)');
+        ctx.fillStyle = baseGrad;
+        ctx.fillRect(0, 0, 1024, 512);
+
+        // Helper for glowing studio softbox light bands & specular strips
+        function paintStudioLightBand(x, y, rx, ry, angle, stops) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(angle);
+          ctx.scale(rx, ry);
+          const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+          stops.forEach(([offset, color]) => grad.addColorStop(offset, color));
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(0, 0, 1, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Upper-left & front-left vibrant magenta / hot-pink / violet softboxes
+        paintStudioLightBand(310, 115, 240, 120, -0.28, [
+          [0.0, 'rgba(255, 60, 172, 1.0)'],
+          [0.35, 'rgba(236, 72, 153, 0.92)'],
+          [0.7, 'rgba(192, 38, 211, 0.55)'],
+          [1.0, 'rgba(4, 2, 14, 0.0)'],
+        ]);
+
+        paintStudioLightBand(430, 165, 190, 95, 0.22, [
+          [0.0, 'rgba(245, 208, 254, 0.98)'],
+          [0.3, 'rgba(217, 70, 239, 0.88)'],
+          [0.68, 'rgba(126, 34, 206, 0.5)'],
+          [1.0, 'rgba(4, 2, 14, 0.0)'],
+        ]);
+
+        // Intense electric cobalt & royal blue studio banks on right & lower hemisphere
+        paintStudioLightBand(690, 290, 290, 185, 0.18, [
+          [0.0, 'rgba(56, 189, 248, 0.95)'],
+          [0.32, 'rgba(37, 99, 235, 0.98)'],
+          [0.65, 'rgba(0, 68, 255, 0.85)'],
+          [1.0, 'rgba(4, 2, 14, 0.0)'],
+        ]);
+
+        paintStudioLightBand(540, 390, 260, 130, -0.15, [
+          [0.0, 'rgba(29, 78, 216, 1.0)'],
+          [0.45, 'rgba(0, 68, 255, 0.9)'],
+          [0.8, 'rgba(67, 56, 202, 0.45)'],
+          [1.0, 'rgba(4, 2, 14, 0.0)'],
+        ]);
+
+        // Back/wrap-around studio banks so rotation stays cohesive from every angle
+        paintStudioLightBand(110, 260, 190, 150, 0.35, [
+          [0.0, 'rgba(126, 34, 206, 0.92)'],
+          [0.5, 'rgba(37, 99, 235, 0.7)'],
+          [1.0, 'rgba(4, 2, 14, 0.0)'],
+        ]);
+
+        paintStudioLightBand(915, 210, 190, 145, -0.32, [
+          [0.0, 'rgba(236, 72, 153, 0.92)'],
+          [0.45, 'rgba(126, 34, 206, 0.75)'],
+          [1.0, 'rgba(4, 2, 14, 0.0)'],
+        ]);
+
+        // Crisp white & pale-lavender specular strip highlights for razor-sharp metallic ridges
+        const specularStrips = [
+          { x: 350, y: 120, rx: 165, ry: 18, rot: -0.38, color: 'rgba(255, 255, 255, 1.0)' },
+          { x: 635, y: 215, rx: 190, ry: 20, rot: 0.48, color: 'rgba(245, 208, 254, 0.98)' },
+          { x: 510, y: 145, rx: 145, ry: 15, rot: -0.12, color: 'rgba(255, 255, 255, 0.95)' },
+          { x: 745, y: 315, rx: 175, ry: 18, rot: -0.52, color: 'rgba(224, 242, 254, 0.92)' },
+          { x: 245, y: 215, rx: 140, ry: 16, rot: 0.42, color: 'rgba(253, 244, 255, 0.9)' },
+        ];
+
+        specularStrips.forEach((s) => {
+          paintStudioLightBand(s.x, s.y, s.rx, s.ry, s.rot, [
+            [0.0, s.color],
+            [0.45, 'rgba(255, 255, 255, 0.55)'],
+            [1.0, 'rgba(255, 255, 255, 0.0)'],
+          ]);
+        });
+
+        // Deep dark negative-fill bands to carve crisp dark crevices between folds
+        paintStudioLightBand(475, 255, 120, 42, 0.42, [
+          [0.0, 'rgba(4, 2, 14, 0.96)'],
+          [0.65, 'rgba(4, 2, 14, 0.65)'],
+          [1.0, 'rgba(4, 2, 14, 0.0)'],
+        ]);
+
+        const equirectTex = new THREE.CanvasTexture(canvas);
+        equirectTex.mapping = THREE.EquirectangularReflectionMapping;
+        equirectTex.encoding = THREE.sRGBEncoding;
+
+        const pmremGenerator = new THREE.PMREMGenerator(webglRenderer);
+        pmremGenerator.compileEquirectangularShader();
+        const envRT = pmremGenerator.fromEquirectangular(equirectTex);
+
+        equirectTex.dispose();
+        pmremGenerator.dispose();
+        return envRT.texture;
+      }
+
+      /**
+       * Creates the MeshPhysicalMaterial patched via onBeforeCompile with a high-precision
+       * GLSL vertex displacement & finite-difference normal shader that sculpts the
+       * iridescent liquid-metal swirled rose / petal-ridged sphere in the reference image.
+       */
+      function createSculptedLiquidMetalMaterial(envMap) {
+        const material = new THREE.MeshPhysicalMaterial({
+          color: 0xd8c8ff,
+          metalness: 0.96,
+          roughness: 0.065,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.04,
+          reflectivity: 1.0,
+          envMap: envMap,
+          envMapIntensity: 1.45,
+        });
+
+        material.onBeforeCompile = (shader) => {
+          shader.uniforms.uTime = customShaderUniforms.uTime;
+          shader.uniforms.uMotionScale = customShaderUniforms.uMotionScale;
+          shader.uniforms.uHoverBoost = customShaderUniforms.uHoverBoost;
+
+          const glslSculptHelpers = `
+            uniform float uTime;
+            uniform float uMotionScale;
+            uniform float uHoverBoost;
+
+            mat3 zenithRotAxis(vec3 axis, float angle) {
+              float s = sin(angle);
+              float c = cos(angle);
+              float oc = 1.0 - c;
+              return mat3(
+                oc * axis.x * axis.x + c,           oc * axis.x * axis.y - axis.z * s,  oc * axis.z * axis.x + axis.y * s,
+                oc * axis.x * axis.y + axis.z * s,  oc * axis.y * axis.y + c,           oc * axis.y * axis.z - axis.x * s,
+                oc * axis.z * axis.x - axis.y * s,  oc * axis.y * axis.z + axis.x * s,  oc * axis.z * axis.z + c
+              );
+            }
+
+            float zenithSmoothRidge(float phase, float sharpness) {
+              float s = sin(phase);
+              return 1.0 - sqrt(s * s + sharpness);
+            }
+
+            vec3 zenithDisplace(vec3 p) {
+              float baseRadius = length(p);
+              vec3 n = normalize(p);
+              float t = uTime * 0.28 * uMotionScale;
+
+              // Oblique diagonal vortex axis matching the reference sculpture's swirl
+              vec3 swirlAxis = normalize(vec3(-0.48, 0.74, 0.46));
+              float axisProj = dot(n, swirlAxis);
+
+              // Smooth regional weights: pinched petal-like crests on upper-left/front-left,
+              // sweeping laminar S-curved liquid-chrome bands wrapping the right & lower-right
+              float petalZone = smoothstep(-0.35, 0.75, -n.x * 0.68 + n.y * 0.56 + n.z * 0.46);
+              float laminarZone = 1.0 - petalZone * 0.65;
+
+              // Spiral vortex twist around the oblique axis
+              float twistAngle = (1.38 - 0.62 * axisProj) * (0.65 + 0.45 * petalZone) + 0.14 * sin(t + axisProj * 2.5);
+              vec3 q = zenithRotAxis(swirlAxis, twistAngle) * n;
+
+              // Domain warp for organic liquid-metal flow
+              vec3 warp = vec3(
+                sin(q.y * 3.4 + q.z * 2.6 + t * 0.85),
+                cos(q.z * 3.2 - q.x * 2.8 - t * 0.75),
+                sin(q.x * 3.1 + q.y * 2.9 + t * 0.65)
+              );
+              vec3 w = normalize(q + 0.24 * warp);
+
+              // Primary sweeping laminar S-curved liquid-metal bands (dominant on right & lower-right)
+              float bandPhase1 = (w.x * 3.1 + w.y * 4.4 - w.z * 2.3) * 1.45 + 0.75 * sin(w.y * 3.2 - w.x * 2.1 + t * 0.5);
+              float laminarBands = zenithSmoothRidge(bandPhase1, 0.032);
+
+              // Secondary layered laminar folds wrapping around perimeter
+              float bandPhase2 = (w.y * 5.6 - w.x * 3.2 + w.z * 3.6) * 1.35 + 0.55 * cos(w.z * 3.5 + w.y * 2.4 - t * 0.4);
+              float secondaryBands = zenithSmoothRidge(bandPhase2, 0.038);
+
+              // Pinched, twisted petal-like rose crests concentrated on upper-left & front-left face
+              float petalPhase1 = (w.x * 5.8 - w.y * 4.9 + w.z * 5.2) * 1.3 + 0.65 * sin(w.z * 4.6 + t * 0.7);
+              float petalPhase2 = (w.y * 6.8 + w.z * 5.4 - w.x * 4.2) * 1.2 + 0.5 * cos(w.x * 5.1 - t * 0.6);
+              float petalCrests = zenithSmoothRidge(petalPhase1, 0.026) * 0.65 + zenithSmoothRidge(petalPhase2, 0.030) * 0.45;
+
+              // Combine ridges while preserving a cohesive, sculptural spherical silhouette
+              float displacement = 0.0;
+              displacement += laminarBands * (0.145 * laminarZone + 0.065);
+              displacement += secondaryBands * (0.085 * laminarZone + 0.035);
+              displacement += petalCrests * (0.165 * petalZone + 0.025);
+
+              // Gentle macro sculptural undulation so the outer contour undulates organically
+              float macroFlow = sin(w.x * 2.4 + w.y * 2.1 + t * 0.45) * cos(w.z * 2.3 - w.x * 1.8);
+              displacement += macroFlow * 0.055;
+
+              // Subtle interactive hover boost when inspecting Technology cards
+              displacement *= (1.0 + uHoverBoost * 0.08);
+
+              // Center displacement around zero so overall sphere volume stays balanced
+              float finalRadius = baseRadius + (displacement - 0.14);
+              return n * finalRadius;
+            }
+          `;
+
+          shader.vertexShader = glslSculptHelpers + '\n' + shader.vertexShader;
+
+          shader.vertexShader = shader.vertexShader.replace(
+            '#include <beginnormal_vertex>',
+            `
+            #include <beginnormal_vertex>
+            float eps = 0.0022;
+            vec3 p0 = zenithDisplace(position);
+
+            // Orthonormal tangent basis on the sphere for exact finite-difference normals
+            vec3 upRef = abs(normal.y) < 0.99 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
+            vec3 tangent1 = normalize(cross(upRef, normal));
+            vec3 tangent2 = cross(normal, tangent1);
+
+            vec3 p1 = zenithDisplace(position + tangent1 * eps);
+            vec3 p2 = zenithDisplace(position + tangent2 * eps);
+
+            vec3 d1 = p1 - p0;
+            vec3 d2 = p2 - p0;
+            objectNormal = normalize(cross(d1, d2));
+            if (dot(objectNormal, normal) < 0.0) {
+              objectNormal = -objectNormal;
+            }
+            `
+          );
+
+          shader.vertexShader = shader.vertexShader.replace(
+            '#include <begin_vertex>',
+            `
+            vec3 transformed = p0;
+            `
+          );
+        };
+
+        material.customProgramCacheKey = () => 'zenith-iridescent-swirled-sphere-v1';
+        return material;
+      }
+
+      function initThreeScene() {
+        const canvas = document.getElementById('webgl-canvas');
+        if (!canvas || typeof THREE === 'undefined') return;
+
+        try {
+          scene = new THREE.Scene();
+
+          const width = window.innerWidth;
+          const height = window.innerHeight;
+          camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
+          camera.position.set(0, 0, 7.6);
+
+          renderer = new THREE.WebGLRenderer({
+            canvas: canvas,
+            alpha: true,
+            antialias: true,
+            powerPreference: 'high-performance',
+          });
+          renderer.setSize(width, height);
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.toneMapping = THREE.ACESFilmicToneMapping;
+          renderer.toneMappingExposure = 1.24;
+
+          // Custom-painted 1024x512 studio reflection environment map
+          const envMap = createIridescentStudioEnvMap(renderer);
+          scene.environment = envMap;
+
+          // Targeted Three.js Studio Lights matching the reference image's color balance
+          const ambientLight = new THREE.AmbientLight(0x140b2e, 1.1);
+          scene.add(ambientLight);
+
+          // Upper-left magenta & hot-pink key highlight
+          magentaAccentLight = new THREE.DirectionalLight(0xff3cac, 2.35);
+          magentaAccentLight.position.set(-4.5, 4.8, 5.2);
+          scene.add(magentaAccentLight);
+
+          // Crisp white-lavender top specular rim light
+          const crispTopLight = new THREE.DirectionalLight(0xf5d0fe, 1.85);
+          crispTopLight.position.set(-1.2, 6.2, 4.6);
+          scene.add(crispTopLight);
+
+          // Lower-right & perimeter intense electric cobalt/royal blue light
+          cobaltAccentLight = new THREE.DirectionalLight(0x1d4ed8, 2.75);
+          cobaltAccentLight.position.set(5.4, -3.8, 4.8);
+          scene.add(cobaltAccentLight);
+
+          // Sky-cyan rim light accentuating right-edge laminar bands
+          rimGlowLight = new THREE.PointLight(0x38bdf8, 2.1, 16);
+          rimGlowLight.position.set(4.2, 0.4, 3.4);
+          scene.add(rimGlowLight);
+
+          // Root Group for Iridescent Liquid-Metal Swirled Sphere
+          sculptureGroup = new THREE.Group();
+          scene.add(sculptureGroup);
+
+          // High-resolution SphereGeometry(1.82, 260, 260) deformed smoothly in GLSL
+          const sphereGeo = new THREE.SphereGeometry(1.82, 260, 260);
+          const sphereMat = createSculptedLiquidMetalMaterial(envMap);
+          liquidSphereMesh = new THREE.Mesh(sphereGeo, sphereMat);
+          sculptureGroup.add(liquidSphereMesh);
+
+          adjustResponsive3DBase();
+          updateScrollChoreography();
+        } catch (err) {
+          console.warn('WebGL initialization fallback:', err);
+        }
+      }
+
+      function adjustResponsive3DBase() {
+        if (!camera) return;
+        const w = window.innerWidth;
+        if (w < 640) {
+          camera.position.z = 9.4;
+        } else if (w < 1024) {
+          camera.position.z = 8.4;
+        } else {
+          camera.position.z = 7.6;
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         3. SCROLL-DRIVEN 3D CHOREOGRAPHY & ACTIVE NAVIGATION SPY
+         ------------------------------------------------------------------- */
+      function updateScrollChoreography() {
+        const scrollY = window.scrollY || window.pageYOffset;
+        const vh = window.innerHeight;
+        const isDesktop = window.innerWidth >= 1024;
+
+        // Sticky Navbar Frosted Glass State
+        const navbar = document.getElementById('navbar');
+        if (navbar) {
+          if (scrollY > 40) {
+            navbar.classList.add('navbar-scrolled');
+          } else {
+            navbar.classList.remove('navbar-scrolled');
+          }
+        }
+
+        // Update About section vertical 1px progress indicator
+        const aboutSec = document.getElementById('about');
+        const aboutLine = document.getElementById('about-progress-line');
+        if (aboutSec && aboutLine) {
+          const rect = aboutSec.getBoundingClientRect();
+          const progress = Math.min(1, Math.max(0.15, (vh * 0.7 - rect.top) / (rect.height * 0.85)));
+          aboutLine.style.height = `${Math.round(progress * 100)}%`;
+        }
+
+        // Detect active section near center of viewport
+        const sections = document.querySelectorAll('section[data-section]');
+        let currentSecName = 'hero';
+        sections.forEach((sec) => {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= vh * 0.52 && rect.bottom >= vh * 0.32) {
+            currentSecName = sec.getAttribute('data-section');
+          }
+        });
+        appState.activeSection = currentSecName;
+
+        // Update Center Nav Link Active State
+        document.querySelectorAll('.nav-spy-link').forEach((link) => {
+          const target = link.getAttribute('data-nav-target');
+          if (target === currentSecName) {
+            link.classList.remove('text-muted', 'font-normal');
+            link.classList.add('text-white', 'font-medium');
+          } else {
+            link.classList.remove('text-white', 'font-medium');
+            link.classList.add('text-muted', 'font-normal');
+          }
+        });
+
+        // Section-by-Section 3D Iridescent Sphere Choreography
+        if (appState.reducedMotion) {
+          target3D.posX = isDesktop ? 2.15 : 0;
+          target3D.posY = isDesktop ? -0.02 : -1.25;
+          target3D.posZ = 0;
+          target3D.scale = isDesktop ? 1.0 : 0.72;
+          target3D.opacity = currentSecName === 'hero' ? 1.0 : 0.25;
+          return;
+        }
+
+        switch (currentSecName) {
+          case 'hero':
+            // Positioned on the right side matching the reference image's asymmetric composition
+            target3D.posX = isDesktop ? 2.15 : 0;
+            target3D.posY = isDesktop ? -0.02 : -1.45;
+            target3D.posZ = 0;
+            target3D.scale = isDesktop ? 1.03 : 0.74;
+            target3D.rotOffsetX = 0.14;
+            target3D.rotOffsetY = -0.28;
+            target3D.rotOffsetZ = -0.08;
+            target3D.opacity = 1.0;
+            break;
+
+          case 'about':
+            // Glides smoothly to the left column so right-side narrative shines
+            target3D.posX = isDesktop ? -2.15 : 0;
+            target3D.posY = isDesktop ? 0.05 : 0.6;
+            target3D.posZ = -0.35;
+            target3D.scale = isDesktop ? 0.96 : 0.68;
+            target3D.rotOffsetX = 0.38;
+            target3D.rotOffsetY = 0.45;
+            target3D.rotOffsetZ = 0.16;
+            target3D.opacity = isDesktop ? 0.94 : 0.35;
+            break;
+
+          case 'technology':
+            // Centers softly behind the 2x2 glass Bento Grid with subtle hover response
+            target3D.posX = 0;
+            target3D.posY = 0;
+            target3D.posZ = -1.15;
+            target3D.scale = 0.9;
+            target3D.rotOffsetX = 0.52;
+            target3D.rotOffsetZ = 0.28;
+            target3D.opacity = 0.54;
+            break;
+
+          case 'ventures':
+            // Frames the DYD flagship venture card from the upper right
+            target3D.posX = isDesktop ? 2.05 : 0;
+            target3D.posY = 0.28;
+            target3D.posZ = -0.85;
+            target3D.scale = 0.88;
+            target3D.rotOffsetX = 0.72;
+            target3D.rotOffsetZ = -0.24;
+            target3D.opacity = 0.5;
+            break;
+
+          case 'approach':
+            // Rotates cleanly through the 4 Approach steps
+            target3D.posX = 0;
+            target3D.posY = -0.15;
+            target3D.posZ = -1.05;
+            target3D.scale = 0.84;
+            const stepIdx = appState.hoveredApproachStep !== null ? appState.hoveredApproachStep : 0;
+            target3D.rotOffsetY = stepIdx * (Math.PI / 2);
+            target3D.rotOffsetX = 0.26;
+            target3D.opacity = 0.56;
+            break;
+
+          case 'vision':
+            // Dramatic sculptural expansion behind centered statement
+            target3D.posX = 0;
+            target3D.posY = 0;
+            target3D.posZ = 0.22;
+            target3D.scale = 1.22;
+            target3D.rotOffsetX = -0.12;
+            target3D.rotOffsetZ = 0.08;
+            target3D.opacity = 0.74;
+            break;
+
+          case 'values':
+            // Softly dimmed behind the 3x2 hairline grid for crisp readability
+            target3D.posX = 0;
+            target3D.posY = 0;
+            target3D.posZ = -1.75;
+            target3D.scale = 0.82;
+            target3D.opacity = 0.26;
+            break;
+
+          case 'contact':
+            // Gently descends and fades gracefully toward Footer
+            target3D.posX = isDesktop ? -1.5 : 0;
+            target3D.posY = -1.5;
+            target3D.posZ = -1.55;
+            target3D.scale = 0.74;
+            target3D.opacity = 0.16;
+            break;
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         4. ANIMATION LOOP (HYPNOTIC LIQUID-METAL PHASE DRIFT & PARALLAX)
+         ------------------------------------------------------------------- */
+      const clock = new THREE.Clock();
+
+      function animateLoop() {
+        requestAnimationFrame(animateLoop);
+        if (!renderer || !scene || !camera || !sculptureGroup) return;
+
+        const elapsed = clock.getElapsedTime();
+
+        // Update custom GLSL vertex shader uniforms
+        customShaderUniforms.uTime.value = elapsed;
+        customShaderUniforms.uMotionScale.value = appState.reducedMotion ? 0.0 : 1.0;
+        const targetHoverBoost = appState.hoveredTech ? 1.0 : 0.0;
+        customShaderUniforms.uHoverBoost.value += (targetHoverBoost - customShaderUniforms.uHoverBoost.value) * 0.08;
+
+        // Smooth mouse interpolation
+        appState.mouseX += (appState.targetMouseX - appState.mouseX) * 0.055;
+        appState.mouseY += (appState.targetMouseY - appState.mouseY) * 0.055;
+
+        // Smooth scroll choreography interpolation
+        const lerpFactor = 0.055;
+        current3D.posX += (target3D.posX - current3D.posX) * lerpFactor;
+        current3D.posY += (target3D.posY - current3D.posY) * lerpFactor;
+        current3D.posZ += (target3D.posZ - current3D.posZ) * lerpFactor;
+        current3D.scale += (target3D.scale - current3D.scale) * lerpFactor;
+        current3D.rotOffsetX += (target3D.rotOffsetX - current3D.rotOffsetX) * lerpFactor;
+        current3D.rotOffsetY += (target3D.rotOffsetY - current3D.rotOffsetY) * lerpFactor;
+        current3D.rotOffsetZ += (target3D.rotOffsetZ - current3D.rotOffsetZ) * lerpFactor;
+        current3D.opacity += (target3D.opacity - current3D.opacity) * lerpFactor;
+
+        const floatY = appState.reducedMotion ? 0 : Math.sin(elapsed * 0.8) * 0.06;
+        sculptureGroup.position.set(current3D.posX, current3D.posY + floatY, current3D.posZ);
+        sculptureGroup.scale.setScalar(current3D.scale);
+
+        const canvasEl = document.getElementById('webgl-canvas');
+        if (canvasEl) {
+          canvasEl.style.opacity = current3D.opacity.toFixed(3);
+        }
+
+        const motionScale = appState.reducedMotion ? 0.0 : 1.0;
+        // Gentle oscillation keeps the iconic magenta upper-left / cobalt lower-right orientation
+        // while allowing smooth damped mouse tilt and scroll rotation
+        const gentleSwayY = Math.sin(elapsed * 0.32) * 0.14 * motionScale;
+        const mouseTiltX = appState.mouseY * 0.24 * motionScale;
+        const mouseTiltY = appState.mouseX * 0.32 * motionScale;
+
+        sculptureGroup.rotation.x = current3D.rotOffsetX + mouseTiltX;
+        sculptureGroup.rotation.y = current3D.rotOffsetY + gentleSwayY + mouseTiltY;
+        sculptureGroup.rotation.z = current3D.rotOffsetZ + Math.cos(elapsed * 0.35) * 0.04 * motionScale;
+
+        renderer.render(scene, camera);
+      }
+
+      /* -------------------------------------------------------------------
+         5. UI INTERACTIONS, MODALS, FORM VALIDATION & NAVIGATION
+         ------------------------------------------------------------------- */
+      function initUIInteractions() {
+        // Preloader Boot Sequence
+        const preloader = document.getElementById('preloader');
+        const preloaderBar = document.getElementById('preloader-bar');
+        const preloaderPercent = document.getElementById('preloader-percent');
+
+        let progress = 0;
+        const bootInterval = setInterval(() => {
+          progress += Math.floor(Math.random() * 20) + 14;
+          if (progress >= 100) {
+            progress = 100;
+            clearInterval(bootInterval);
+            if (preloaderBar) preloaderBar.style.width = '100%';
+            if (preloaderPercent) preloaderPercent.textContent = '100%';
+            setTimeout(() => {
+              if (preloader) {
+                preloader.style.opacity = '0';
+                setTimeout(() => preloader.remove(), 650);
+              }
+            }, 200);
+          } else {
+            if (preloaderBar) preloaderBar.style.width = `${progress}%`;
+            if (preloaderPercent) preloaderPercent.textContent = `${String(progress).padStart(2, '0')}%`;
+          }
+        }, 70);
+
+        // Scroll Reveal Observer
+        const revealElements = document.querySelectorAll('.reveal-up');
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.12, rootMargin: '0px 0px -36px 0px' }
+          );
+          revealElements.forEach((el) => observer.observe(el));
+        } else {
+          revealElements.forEach((el) => el.classList.add('is-visible'));
+        }
+
+        // Mouse Parallax Listener
+        window.addEventListener('mousemove', (e) => {
+          appState.targetMouseX = (e.clientX / window.innerWidth) * 2 - 1;
+          appState.targetMouseY = (e.clientY / window.innerHeight) * 2 - 1;
+        }, { passive: true });
+
+        // Scroll & Resize Listeners
+        window.addEventListener('scroll', updateScrollChoreography, { passive: true });
+        window.addEventListener('resize', () => {
+          if (camera && renderer) {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            adjustResponsive3DBase();
+          }
+          updateScrollChoreography();
+        });
+
+        // Mobile Navigation Drawer
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileCloseBtn = document.getElementById('mobile-close-btn');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function openMobileMenu() {
+          if (!mobileDrawer) return;
+          mobileDrawer.classList.remove('hidden');
+          mobileDrawer.classList.add('flex');
+          mobileMenuBtn?.setAttribute('aria-expanded', 'true');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenu() {
+          if (!mobileDrawer) return;
+          mobileDrawer.classList.add('hidden');
+          mobileDrawer.classList.remove('flex');
+          mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+        }
+
+        mobileMenuBtn?.addEventListener('click', openMobileMenu);
+        mobileCloseBtn?.addEventListener('click', closeMobileMenu);
+        mobileNavLinks.forEach((link) => link.addEventListener('click', closeMobileMenu));
+
+        // Technology Bento Cards Hover -> Subtle 3D Accent & Sculpt Response
+        document.querySelectorAll('.tech-bento-card').forEach((card) => {
+          card.addEventListener('mouseenter', () => {
+            appState.hoveredTech = card.getAttribute('data-tech-card');
+            if (rimGlowLight) {
+              const colorMap = {
+                ai: 0xec4899,
+                spatial: 0x38bdf8,
+                software: 0x2563eb,
+                research: 0xc026d3,
+              };
+              rimGlowLight.color.setHex(colorMap[appState.hoveredTech] || 0x38bdf8);
+              rimGlowLight.intensity = 2.8;
+            }
+          });
+          card.addEventListener('mouseleave', () => {
+            appState.hoveredTech = null;
+            if (rimGlowLight) {
+              rimGlowLight.color.setHex(0x38bdf8);
+              rimGlowLight.intensity = 2.1;
+            }
+          });
+        });
+
+        // Approach Steps Hover -> Progress Line & 90-Degree 3D Rotation Step
+        const approachBar = document.getElementById('approach-progress-bar');
+        document.querySelectorAll('.approach-step-card').forEach((stepCard) => {
+          stepCard.addEventListener('mouseenter', () => {
+            const idx = parseInt(stepCard.getAttribute('data-approach-step') || '0', 10);
+            appState.hoveredApproachStep = idx;
+            if (approachBar) {
+              approachBar.style.width = `${(idx + 1) * 25}%`;
+            }
+            updateScrollChoreography();
+          });
+        });
+
+        // DYD Spatial AR Preview Interactive Preset Switcher
+        const arPresetBtns = document.querySelectorAll('.ar-preset-btn');
+        const arObj1 = document.getElementById('ar-object-preset-1');
+        const arObj2 = document.getElementById('ar-object-preset-2');
+        arPresetBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const preset = btn.getAttribute('data-ar-preset');
+            arPresetBtns.forEach((b) => {
+              b.classList.remove('bg-royal/30', 'text-white', 'border-royal/70');
+              b.classList.add('bg-white/[0.04]', 'text-muted', 'border-white/10');
+            });
+            btn.classList.remove('bg-white/[0.04]', 'text-muted', 'border-white/10');
+            btn.classList.add('bg-royal/30', 'text-white', 'border-royal/70');
+
+            if (preset === '1') {
+              arObj1?.classList.remove('hidden');
+              arObj2?.classList.add('hidden');
+            } else {
+              arObj1?.classList.add('hidden');
+              arObj2?.classList.remove('hidden');
+            }
+          });
+        });
+
+        // DYD Venture Detail Modal
+        const dydModal = document.getElementById('dyd-modal');
+        const openDydBtn = document.getElementById('open-dyd-modal-btn');
+        const footerDydBtn = document.getElementById('footer-dyd-btn');
+        const closeDydBtn = document.getElementById('close-dyd-modal-btn');
+        const closeDydBottom = document.getElementById('close-dyd-modal-bottom');
+        const inquireDydBtn = document.getElementById('inquire-dyd-btn');
+
+        function openDydModal() {
+          if (!dydModal) return;
+          dydModal.classList.remove('hidden');
+          dydModal.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeDydModal() {
+          if (!dydModal) return;
+          dydModal.classList.add('hidden');
+          dydModal.classList.remove('flex');
+          document.body.style.overflow = '';
+        }
+
+        openDydBtn?.addEventListener('click', openDydModal);
+        footerDydBtn?.addEventListener('click', openDydModal);
+        closeDydBtn?.addEventListener('click', closeDydModal);
+        closeDydBottom?.addEventListener('click', closeDydModal);
+        dydModal?.addEventListener('click', (e) => {
+          if (e.target === dydModal) closeDydModal();
+        });
+
+        inquireDydBtn?.addEventListener('click', () => {
+          closeDydModal();
+          const inquirySelect = document.getElementById('contact-inquiry');
+          const msgField = document.getElementById('contact-message');
+          if (inquirySelect) inquirySelect.value = 'Business Partnerships';
+          if (msgField && !msgField.value) {
+            msgField.value = 'We would like to explore a partnership or product inquiry regarding DYD — Design Your Dream.';
+          }
+          document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Footer "Careers" -> Smooth Scroll to Contact & Pre-Select Careers
+        document.getElementById('footer-careers-btn')?.addEventListener('click', () => {
+          const inquirySelect = document.getElementById('contact-inquiry');
+          if (inquirySelect) inquirySelect.value = 'Careers';
+          document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Legal Modal Reader (Privacy Policy, Terms of Use, Accessibility)
+        const legalModal = document.getElementById('legal-modal');
+        const legalTitle = document.getElementById('legal-modal-title');
+        const legalBody = document.getElementById('legal-modal-body');
+        const closeLegalBtn = document.getElementById('close-legal-modal-btn');
+
+        const legalDocs = {
+          privacy: {
+            title: 'Privacy Policy',
+            html: '<p>Zenith Labs Ltd. respects your privacy and is committed to protecting personal information shared through our digital platforms.</p><p>Information submitted via our inquiry form (such as name, work email, organization, and project details) is used solely to evaluate and respond to partnership, investment, research, or career communications.</p><p>We do not sell personal data to third parties and apply industry-standard encryption and access controls across all infrastructure.</p>',
+          },
+          terms: {
+            title: 'Terms of Use',
+            html: '<p>Welcome to the corporate website of Zenith Labs Ltd. By accessing this site, you agree to comply with these Terms of Use and all applicable laws.</p><p>All brand marks, 3D visual architectures, interface designs, and venture materials—including DYD (Design Your Dream)—are the intellectual property of Zenith Labs Ltd. and may not be reproduced without prior written consent.</p>',
+          },
+          accessibility: {
+            title: 'Accessibility Statement',
+            html: '<p>Zenith Labs Ltd. is committed to ensuring digital accessibility for all visitors, aligned with WCAG 2.1 Level AA standards.</p><p>Our interface supports keyboard navigation, high-contrast typography legibility, and automatic as well as manual Reduced Motion controls to pause 3D WebGL spatial animations.</p>',
+          },
+        };
+
+        document.querySelectorAll('.legal-modal-trigger').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-legal');
+            const doc = legalDocs[key];
+            if (!doc || !legalModal) return;
+            if (legalTitle) legalTitle.textContent = doc.title;
+            if (legalBody) legalBody.innerHTML = doc.html;
+            legalModal.classList.remove('hidden');
+            legalModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+          });
+        });
+
+        function closeLegalModal() {
+          if (!legalModal) return;
+          legalModal.classList.add('hidden');
+          legalModal.classList.remove('flex');
+          document.body.style.overflow = '';
+        }
+
+        closeLegalBtn?.addEventListener('click', closeLegalModal);
+        legalModal?.addEventListener('click', (e) => {
+          if (e.target === legalModal) closeLegalModal();
+        });
+
+        // ESC Key to close modals/drawer
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeDydModal();
+            closeLegalModal();
+            closeMobileMenu();
+          }
+        });
+
+        // Interactive Contact Form Validation & Submission Flow
+        const contactForm = document.getElementById('zenith-contact-form');
+        const successState = document.getElementById('contact-success-state');
+        const submitBtn = document.getElementById('contact-submit-btn');
+        const submitText = document.getElementById('contact-submit-text');
+        const resetBtn = document.getElementById('contact-reset-btn');
+
+        contactForm?.addEventListener('submit', (e) => {
+          e.preventDefault();
+
+          const nameInput = document.getElementById('contact-name');
+          const emailInput = document.getElementById('contact-email');
+          const msgInput = document.getElementById('contact-message');
+
+          const errName = document.getElementById('error-name');
+          const errEmail = document.getElementById('error-email');
+          const errMsg = document.getElementById('error-message');
+
+          let isValid = true;
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+          if (!nameInput.value.trim()) {
+            nameInput.classList.add('input-error');
+            errName?.classList.remove('hidden');
+            isValid = false;
+          } else {
+            nameInput.classList.remove('input-error');
+            errName?.classList.add('hidden');
+          }
+
+          if (!emailRegex.test(emailInput.value.trim())) {
+            emailInput.classList.add('input-error');
+            errEmail?.classList.remove('hidden');
+            isValid = false;
+          } else {
+            emailInput.classList.remove('input-error');
+            errEmail?.classList.add('hidden');
+          }
+
+          if (!msgInput.value.trim()) {
+            msgInput.classList.add('input-error');
+            errMsg?.classList.remove('hidden');
+            isValid = false;
+          } else {
+            msgInput.classList.remove('input-error');
+            errMsg?.classList.add('hidden');
+          }
+
+          if (!isValid) return;
+
+          // Submitting State
+          submitBtn.disabled = true;
+          submitBtn.classList.add('opacity-75');
+          if (submitText) submitText.textContent = 'Sending...';
+
+          setTimeout(() => {
+            contactForm.classList.add('hidden');
+            successState?.classList.remove('hidden');
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('opacity-75');
+            if (submitText) submitText.textContent = 'Get in Touch';
+          }, 850);
+        });
+
+        resetBtn?.addEventListener('click', () => {
+          contactForm?.reset();
+          successState?.classList.add('hidden');
+          contactForm?.classList.remove('hidden');
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         6. BOOTSTRAP ON WINDOW LOAD
+         ------------------------------------------------------------------- */
+      window.onload = function () {
+        initThreeScene();
+        initUIInteractions();
+        updateScrollChoreography();
+        animateLoop();
+      };
+    })();
+  </script>
+</body>
+</html>
