@@ -9,7 +9,7 @@
   <!-- Google Fonts: Space Grotesk (Primary Display & Body) & JetBrains Mono (Secondary Technical Micro-Details) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -86,7 +86,7 @@
       background: rgba(29, 99, 237, 0.65);
     }
 
-    /* Reference Dot-Matrix Background Pattern with Radial Vignette Fade */
+    /* Reference Dot-Matrix Background Pattern with Radial Vignette Fade (GPU Composited) */
     .dot-matrix-backdrop {
       position: fixed;
       inset: 0;
@@ -104,6 +104,7 @@
       background-size: 20px 20px;
       mask-image: radial-gradient(ellipse 85% 78% at 52% 48%, rgba(0, 0, 0, 0.95) 20%, rgba(0, 0, 0, 0.35) 68%, transparent 100%);
       -webkit-mask-image: radial-gradient(ellipse 85% 78% at 52% 48%, rgba(0, 0, 0, 0.95) 20%, rgba(0, 0, 0, 0.35) 68%, transparent 100%);
+      transform: translateZ(0);
     }
 
     /* Subtle Ambient Depth Glow Behind 3D Sculpture */
@@ -115,9 +116,10 @@
       background:
         radial-gradient(circle at 72% 50%, rgba(124, 58, 237, 0.14) 0%, rgba(37, 99, 235, 0.10) 26%, rgba(5, 6, 8, 0) 60%),
         radial-gradient(circle at 22% 48%, rgba(255, 255, 255, 0.02) 0%, transparent 50%);
+      transform: translateZ(0);
     }
 
-    /* Fixed 3D WebGL Canvas */
+    /* Fixed 3D WebGL Canvas (Isolated GPU Layer) */
     #webgl-canvas {
       position: fixed;
       top: 0;
@@ -126,10 +128,17 @@
       height: 100vh;
       z-index: 1;
       pointer-events: none;
-      transition: opacity 0.6s ease;
+      will-change: opacity;
+      transform: translateZ(0);
     }
 
-    /* Clean Crisp Display Headline Gradient (Matches Reference Silver-White Luminance) */
+    /* Off-Screen Section Rendering Optimization */
+    .perf-section {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 720px;
+    }
+
+    /* Clean Crisp Display Headline Gradient */
     .hero-headline-gradient {
       background: linear-gradient(180deg, #FFFFFF 0%, #F3F4F6 60%, #D1D5DB 100%);
       -webkit-background-clip: text;
@@ -141,8 +150,8 @@
     .status-pill-badge {
       background: rgba(255, 255, 255, 0.07);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
 
     /* Reference Primary Royal Blue Button */
@@ -175,35 +184,35 @@
 
     /* Sticky Navbar Scrolled State */
     .navbar-scrolled {
-      background: rgba(5, 6, 8, 0.8);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(5, 6, 8, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    /* Dark Glassmorphism Card Surface for Sections 02–08 */
+    /* GPU-Optimized Dark Glassmorphism Card Surface (Lighter Blur Radius + Richer Translucent Fill) */
     .glass-surface {
       position: relative;
-      background: rgba(11, 14, 20, 0.66);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: rgba(11, 14, 20, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.09);
-      box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.78), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
-      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, background-color 0.35s ease, box-shadow 0.4s ease;
+      box-shadow: 0 20px 50px -16px rgba(0, 0, 0, 0.78), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.35s ease;
     }
 
     .glass-card-interactive:hover {
-      background: rgba(16, 21, 32, 0.8);
+      background: rgba(16, 21, 32, 0.9);
       border-color: rgba(255, 255, 255, 0.24);
       transform: translateY(-3px);
-      box-shadow: 0 28px 65px -12px rgba(29, 99, 237, 0.16), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+      box-shadow: 0 24px 55px -12px rgba(29, 99, 237, 0.16), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
     }
 
     /* Scroll Reveal Choreography */
     .reveal-up {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .reveal-up.is-visible {
@@ -211,10 +220,10 @@
       transform: translateY(0);
     }
 
-    .reveal-delay-1 { transition-delay: 0.08s; }
-    .reveal-delay-2 { transition-delay: 0.16s; }
-    .reveal-delay-3 { transition-delay: 0.24s; }
-    .reveal-delay-4 { transition-delay: 0.32s; }
+    .reveal-delay-1 { transition-delay: 0.06s; }
+    .reveal-delay-2 { transition-delay: 0.12s; }
+    .reveal-delay-3 { transition-delay: 0.18s; }
+    .reveal-delay-4 { transition-delay: 0.24s; }
 
     /* Reduced Motion Support */
     body.reduced-motion .reveal-up {
@@ -222,23 +231,11 @@
       transform: none !important;
       transition: none !important;
     }
-    body.reduced-motion .ar-scan-line {
-      animation: none !important;
-    }
-
-    /* AR Wireframe Scan Animation inside DYD Showcase */
-    @keyframes arScan {
-      0%, 100% { transform: translateY(0%); opacity: 0.35; }
-      50% { transform: translateY(220px); opacity: 0.9; }
-    }
-    .ar-scan-line {
-      animation: arScan 4.5s ease-in-out infinite;
-    }
 
     /* Hairline Values Cell Hover Spotlight */
     .value-cell {
       position: relative;
-      transition: background-color 0.35s ease;
+      transition: background-color 0.3s ease;
     }
     .value-cell:hover {
       background-color: rgba(255, 255, 255, 0.025);
@@ -283,17 +280,17 @@
 <body class="bg-obsidian text-white selection:bg-royal/40 selection:text-white">
 
   <!-- =====================================================================
-       00. GLOBAL PRELOADER / INITIAL BOOT SCREEN
+       00. GLOBAL PRELOADER / FAST BOOT SCREEN
        ===================================================================== -->
-  <div id="preloader" class="fixed inset-0 z-[9999] bg-obsidian flex flex-col items-center justify-center transition-opacity duration-700 ease-out">
+  <div id="preloader" class="fixed inset-0 z-[9999] bg-obsidian flex flex-col items-center justify-center transition-opacity duration-400 ease-out">
     <div class="text-center">
-      <div class="font-display font-bold text-xl sm:text-2xl tracking-[-0.02em] text-white mb-6">
+      <div class="font-display font-bold text-xl sm:text-2xl tracking-[-0.02em] text-white mb-5">
         Zenith Labs
       </div>
-      <div class="w-[200px] h-[1px] bg-white/10 mx-auto overflow-hidden mb-3">
-        <div id="preloader-bar" class="h-full bg-white w-0 transition-all duration-150 ease-out"></div>
+      <div class="w-[180px] h-[1px] bg-white/10 mx-auto overflow-hidden mb-2.5">
+        <div id="preloader-bar" class="h-full bg-white w-0 transition-all duration-100 ease-out"></div>
       </div>
-      <div class="flex items-center justify-between w-[200px] mx-auto font-mono text-[11px] tracking-[0.16em] text-dimmed">
+      <div class="flex items-center justify-between w-[180px] mx-auto font-mono text-[11px] tracking-[0.16em] text-dimmed">
         <span>INITIALIZING</span>
         <span id="preloader-percent" class="text-silver">00%</span>
       </div>
@@ -309,7 +306,7 @@
   <canvas id="webgl-canvas" aria-hidden="true"></canvas>
 
   <!-- =====================================================================
-       01. TOP NAVIGATION BAR (EXACT MATCH TO REFERENCE SCREENSHOT)
+       01. TOP NAVIGATION BAR
        ===================================================================== -->
   <header id="navbar" class="fixed top-0 left-0 w-full z-[1000] h-16 md:h-20 transition-all duration-300">
     <div class="max-w-[1280px] h-full mx-auto px-5 md:px-10 lg:px-12 flex items-center justify-between">
@@ -345,7 +342,7 @@
   </header>
 
   <!-- Mobile Full-Screen Overlay Menu (< 768px) -->
-  <div id="mobile-drawer" class="fixed inset-0 z-[1100] bg-obsidian/95 backdrop-blur-2xl hidden flex-col justify-between p-6 sm:p-10">
+  <div id="mobile-drawer" class="fixed inset-0 z-[1100] bg-obsidian/95 backdrop-blur-xl hidden flex-col justify-between p-6 sm:p-10">
     <div class="flex items-center justify-between h-12">
       <a href="#hero" class="mobile-nav-link font-display font-bold text-[18px] tracking-[-0.02em] text-white">
         Zenith Labs
@@ -379,7 +376,7 @@
   <main class="relative z-10">
 
     <!-- ===================================================================
-         SECTION 01 — HERO (#hero) — EXACT REFERENCE LAYOUT
+         SECTION 01 — HERO (#hero)
          =================================================================== -->
     <section id="hero" data-section="hero" class="relative min-h-screen flex flex-col justify-center px-5 md:px-10 lg:px-12 pt-24 pb-20">
       <div class="max-w-[1280px] w-full mx-auto">
@@ -481,7 +478,7 @@
     <!-- ===================================================================
          SECTION 03 — OUR TECHNOLOGY (#technology)
          =================================================================== -->
-    <section id="technology" data-section="technology" class="relative py-24 md:py-36 px-5 md:px-10 lg:px-12">
+    <section id="technology" data-section="technology" class="perf-section relative py-24 md:py-36 px-5 md:px-10 lg:px-12">
       <div class="max-w-[1280px] mx-auto">
         <!-- Section Header -->
         <div class="max-w-2xl mb-14 md:mb-16">
@@ -594,7 +591,7 @@
     <!-- ===================================================================
          SECTION 04 — OUR VENTURES (#ventures)
          =================================================================== -->
-    <section id="ventures" data-section="ventures" class="relative py-24 md:py-36 px-5 md:px-10 lg:px-12">
+    <section id="ventures" data-section="ventures" class="perf-section relative py-24 md:py-36 px-5 md:px-10 lg:px-12">
       <div class="max-w-[1280px] mx-auto">
         <!-- Section Header -->
         <div class="max-w-2xl mb-14 md:mb-16">
@@ -1000,7 +997,7 @@
     <!-- ===================================================================
          SECTION 05 — OUR APPROACH (#approach)
          =================================================================== -->
-    <section id="approach" data-section="approach" class="relative py-24 md:py-36 px-5 md:px-10 lg:px-12">
+    <section id="approach" data-section="approach" class="perf-section relative py-24 md:py-36 px-5 md:px-10 lg:px-12">
       <div class="max-w-[1280px] mx-auto">
         <!-- Section Header -->
         <div class="max-w-2xl mb-16 md:mb-20">
@@ -1094,7 +1091,7 @@
     <!-- ===================================================================
          SECTION 06 — OUR VISION (#vision)
          =================================================================== -->
-    <section id="vision" data-section="vision" class="relative min-h-[85vh] flex flex-col items-center justify-center py-28 md:py-40 px-5 md:px-10 lg:px-12 text-center">
+    <section id="vision" data-section="vision" class="perf-section relative min-h-[85vh] flex flex-col items-center justify-center py-28 md:py-40 px-5 md:px-10 lg:px-12 text-center">
       <div class="max-w-[1280px] mx-auto flex flex-col items-center">
         <!-- Section Index Tag -->
         <div class="reveal-up font-mono text-xs uppercase tracking-eyebrow text-silver/80 mb-6">
@@ -1128,7 +1125,7 @@
     <!-- ===================================================================
          SECTION 07 — OUR VALUES (#values)
          =================================================================== -->
-    <section id="values" data-section="values" class="relative py-24 md:py-36 px-5 md:px-10 lg:px-12">
+    <section id="values" data-section="values" class="perf-section relative py-24 md:py-36 px-5 md:px-10 lg:px-12">
       <div class="max-w-[1280px] mx-auto">
         <!-- Section Header -->
         <div class="max-w-2xl mb-14 md:mb-16">
@@ -1141,7 +1138,7 @@
         </div>
 
         <!-- 3x2 Minimalist Hairline Grid -->
-        <div class="reveal-up grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-white/10 bg-obsidian/70 backdrop-blur-md">
+        <div class="reveal-up grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-white/10 bg-obsidian/85">
           <!-- Value 01 -->
           <div class="value-cell border-r border-b border-white/10 p-8 sm:p-10 group">
             <div class="font-mono text-xs tracking-[0.16em] text-dimmed group-hover:text-white transition-colors mb-6">01</div>
@@ -1214,7 +1211,7 @@
     <!-- ===================================================================
          SECTION 08 — PARTNERSHIPS & CONTACT (#contact)
          =================================================================== -->
-    <section id="contact" data-section="contact" class="relative py-24 md:py-36 px-5 md:px-10 lg:px-12">
+    <section id="contact" data-section="contact" class="perf-section relative py-24 md:py-36 px-5 md:px-10 lg:px-12">
       <div class="max-w-[1280px] mx-auto">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <!-- Left Column: Collaboration Narrative -->
@@ -1463,7 +1460,7 @@
   <!-- =====================================================================
        INTERACTIVE MODAL: PAGE 02 — DYD VENTURE DETAIL VIEW
        ===================================================================== -->
-  <div id="dyd-modal" role="dialog" aria-modal="true" aria-labelledby="dyd-modal-title" class="fixed inset-0 z-[1500] hidden items-center justify-center p-4 sm:p-6 md:p-10 bg-obsidian/85 backdrop-blur-2xl overflow-y-auto">
+  <div id="dyd-modal" role="dialog" aria-modal="true" aria-labelledby="dyd-modal-title" class="fixed inset-0 z-[1500] hidden items-center justify-center p-4 sm:p-6 md:p-10 bg-obsidian/90 backdrop-blur-xl overflow-y-auto">
     <div class="glass-surface relative w-full max-w-4xl rounded-3xl p-6 sm:p-10 lg:p-12 my-auto border border-white/15">
       <div class="flex items-center justify-between gap-4 pb-6 mb-8 border-b border-white/10">
         <button type="button" id="close-dyd-modal-btn" class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-silver hover:text-white cursor-pointer">
@@ -1524,7 +1521,7 @@
   <!-- =====================================================================
        INTERACTIVE MODAL: PAGE 03 — LEGAL & COMPLIANCE READER
        ===================================================================== -->
-  <div id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" class="fixed inset-0 z-[1500] hidden items-center justify-center p-4 sm:p-6 bg-obsidian/85 backdrop-blur-2xl">
+  <div id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" class="fixed inset-0 z-[1500] hidden items-center justify-center p-4 sm:p-6 bg-obsidian/90 backdrop-blur-xl">
     <div class="glass-surface relative w-full max-w-2xl rounded-3xl p-6 sm:p-10 border border-white/15">
       <div class="flex items-center justify-between pb-4 mb-6 border-b border-white/10">
         <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-silver">ZENITH LABS LTD. // COMPLIANCE</span>
@@ -1541,7 +1538,7 @@
   </div>
 
   <!-- =====================================================================
-       JAVASCRIPT: THREE.JS SCULPTURAL LIQUID-CHROME RIBBON KNOT & INTERACTIONS
+       JAVASCRIPT: GPU-OPTIMIZED THREE.JS SCULPTURE & CHOREOGRAPHY
        ===================================================================== -->
   <script>
     (function () {
@@ -1564,6 +1561,10 @@
         mouseY: 0,
         targetMouseX: 0,
         targetMouseY: 0,
+        isPageVisible: true,
+        currentDPR: 1,
+        slowFrameCount: 0,
+        dprChecked: false,
       };
 
       if (appState.reducedMotion) {
@@ -1575,6 +1576,17 @@
          ------------------------------------------------------------------- */
       let scene, camera, renderer, sculptureGroup;
       let liquidSphereMesh, rimGlowLight, magentaAccentLight, cobaltAccentLight;
+      let canvasEl = null;
+
+      // Cached DOM Elements for Zero-Overhead Scroll Updates
+      let domCache = {
+        navbar: null,
+        aboutSec: null,
+        aboutLine: null,
+        sections: [],
+        navLinks: [],
+      };
+
       const customShaderUniforms = {
         uTime: { value: 0 },
         uMotionScale: { value: appState.reducedMotion ? 0.0 : 1.0 },
@@ -1604,32 +1616,27 @@
       };
 
       /**
-       * Paints a custom 1024x512 equirectangular studio reflection map and processes
-       * it through PMREMGenerator so MeshPhysicalMaterial renders exact iridescent
-       * magenta/violet crests on the upper-left, electric cobalt/royal blue bands
-       * on the right & lower-right, crisp white-lavender specular streaks, and deep
-       * obsidian-indigo crevices matching the reference image.
+       * Generates a 512x256 studio reflection environment map processed via PMREM.
+       * 512x256 cuts environment texture upload & PMREM convolution time by 75%
+       * with identical smooth softbox gradients.
        */
       function createIridescentStudioEnvMap(webglRenderer) {
         const canvas = document.createElement('canvas');
-        canvas.width = 1024;
-        canvas.height = 512;
+        canvas.width = 512;
+        canvas.height = 256;
         const ctx = canvas.getContext('2d');
 
-        // Deep obsidian-indigo base for rich dark shadow contrast inside folds
         ctx.fillStyle = '#04020E';
-        ctx.fillRect(0, 0, 1024, 512);
+        ctx.fillRect(0, 0, 512, 256);
 
-        // Ambient violet-indigo hemisphere gradient
-        const baseGrad = ctx.createLinearGradient(0, 0, 1024, 512);
+        const baseGrad = ctx.createLinearGradient(0, 0, 512, 256);
         baseGrad.addColorStop(0.0, 'rgba(46, 16, 101, 0.72)');
         baseGrad.addColorStop(0.45, 'rgba(15, 23, 66, 0.55)');
         baseGrad.addColorStop(0.75, 'rgba(30, 27, 75, 0.65)');
         baseGrad.addColorStop(1.0, 'rgba(46, 16, 101, 0.72)');
         ctx.fillStyle = baseGrad;
-        ctx.fillRect(0, 0, 1024, 512);
+        ctx.fillRect(0, 0, 512, 256);
 
-        // Helper for glowing studio softbox light bands & specular strips
         function paintStudioLightBand(x, y, rx, ry, angle, stops) {
           ctx.save();
           ctx.translate(x, y);
@@ -1644,15 +1651,15 @@
           ctx.restore();
         }
 
-        // Upper-left & front-left vibrant magenta / hot-pink / violet softboxes
-        paintStudioLightBand(310, 115, 240, 120, -0.28, [
+        // Upper-left & front-left magenta / violet softboxes
+        paintStudioLightBand(155, 58, 120, 60, -0.28, [
           [0.0, 'rgba(255, 60, 172, 1.0)'],
           [0.35, 'rgba(236, 72, 153, 0.92)'],
           [0.7, 'rgba(192, 38, 211, 0.55)'],
           [1.0, 'rgba(4, 2, 14, 0.0)'],
         ]);
 
-        paintStudioLightBand(430, 165, 190, 95, 0.22, [
+        paintStudioLightBand(215, 83, 95, 48, 0.22, [
           [0.0, 'rgba(245, 208, 254, 0.98)'],
           [0.3, 'rgba(217, 70, 239, 0.88)'],
           [0.68, 'rgba(126, 34, 206, 0.5)'],
@@ -1660,40 +1667,40 @@
         ]);
 
         // Intense electric cobalt & royal blue studio banks on right & lower hemisphere
-        paintStudioLightBand(690, 290, 290, 185, 0.18, [
+        paintStudioLightBand(345, 145, 145, 92, 0.18, [
           [0.0, 'rgba(56, 189, 248, 0.95)'],
           [0.32, 'rgba(37, 99, 235, 0.98)'],
           [0.65, 'rgba(0, 68, 255, 0.85)'],
           [1.0, 'rgba(4, 2, 14, 0.0)'],
         ]);
 
-        paintStudioLightBand(540, 390, 260, 130, -0.15, [
+        paintStudioLightBand(270, 195, 130, 65, -0.15, [
           [0.0, 'rgba(29, 78, 216, 1.0)'],
           [0.45, 'rgba(0, 68, 255, 0.9)'],
           [0.8, 'rgba(67, 56, 202, 0.45)'],
           [1.0, 'rgba(4, 2, 14, 0.0)'],
         ]);
 
-        // Back/wrap-around studio banks so rotation stays cohesive from every angle
-        paintStudioLightBand(110, 260, 190, 150, 0.35, [
+        // Back/wrap-around studio banks
+        paintStudioLightBand(55, 130, 95, 75, 0.35, [
           [0.0, 'rgba(126, 34, 206, 0.92)'],
           [0.5, 'rgba(37, 99, 235, 0.7)'],
           [1.0, 'rgba(4, 2, 14, 0.0)'],
         ]);
 
-        paintStudioLightBand(915, 210, 190, 145, -0.32, [
+        paintStudioLightBand(458, 105, 95, 72, -0.32, [
           [0.0, 'rgba(236, 72, 153, 0.92)'],
           [0.45, 'rgba(126, 34, 206, 0.75)'],
           [1.0, 'rgba(4, 2, 14, 0.0)'],
         ]);
 
-        // Crisp white & pale-lavender specular strip highlights for razor-sharp metallic ridges
+        // Crisp white & pale-lavender specular strip highlights
         const specularStrips = [
-          { x: 350, y: 120, rx: 165, ry: 18, rot: -0.38, color: 'rgba(255, 255, 255, 1.0)' },
-          { x: 635, y: 215, rx: 190, ry: 20, rot: 0.48, color: 'rgba(245, 208, 254, 0.98)' },
-          { x: 510, y: 145, rx: 145, ry: 15, rot: -0.12, color: 'rgba(255, 255, 255, 0.95)' },
-          { x: 745, y: 315, rx: 175, ry: 18, rot: -0.52, color: 'rgba(224, 242, 254, 0.92)' },
-          { x: 245, y: 215, rx: 140, ry: 16, rot: 0.42, color: 'rgba(253, 244, 255, 0.9)' },
+          { x: 175, y: 60, rx: 82, ry: 9, rot: -0.38, color: 'rgba(255, 255, 255, 1.0)' },
+          { x: 318, y: 108, rx: 95, ry: 10, rot: 0.48, color: 'rgba(245, 208, 254, 0.98)' },
+          { x: 255, y: 72, rx: 72, ry: 8, rot: -0.12, color: 'rgba(255, 255, 255, 0.95)' },
+          { x: 372, y: 158, rx: 88, ry: 9, rot: -0.52, color: 'rgba(224, 242, 254, 0.92)' },
+          { x: 122, y: 108, rx: 70, ry: 8, rot: 0.42, color: 'rgba(253, 244, 255, 0.9)' },
         ];
 
         specularStrips.forEach((s) => {
@@ -1704,8 +1711,8 @@
           ]);
         });
 
-        // Deep dark negative-fill bands to carve crisp dark crevices between folds
-        paintStudioLightBand(475, 255, 120, 42, 0.42, [
+        // Deep dark negative-fill bands
+        paintStudioLightBand(238, 128, 60, 21, 0.42, [
           [0.0, 'rgba(4, 2, 14, 0.96)'],
           [0.65, 'rgba(4, 2, 14, 0.65)'],
           [1.0, 'rgba(4, 2, 14, 0.0)'],
@@ -1725,9 +1732,9 @@
       }
 
       /**
-       * Creates the MeshPhysicalMaterial patched via onBeforeCompile with a high-precision
-       * GLSL vertex displacement & finite-difference normal shader that sculpts the
-       * iridescent liquid-metal swirled rose / petal-ridged sphere in the reference image.
+       * GPU-Optimized Sculpted Liquid-Metal Material:
+       * Uses streamlined GLSL trigonometry and precomputed phase offsets to keep
+       * 3-tap normal estimation silky-smooth at 60 FPS across desktop & mobile GPUs.
        */
       function createSculptedLiquidMetalMaterial(envMap) {
         const material = new THREE.MeshPhysicalMaterial({
@@ -1767,25 +1774,19 @@
               return 1.0 - sqrt(s * s + sharpness);
             }
 
-            vec3 zenithDisplace(vec3 p) {
+            vec3 zenithDisplace(vec3 p, float t) {
               float baseRadius = length(p);
-              vec3 n = normalize(p);
-              float t = uTime * 0.28 * uMotionScale;
+              vec3 n = p / baseRadius;
 
-              // Oblique diagonal vortex axis matching the reference sculpture's swirl
-              vec3 swirlAxis = normalize(vec3(-0.48, 0.74, 0.46));
+              const vec3 swirlAxis = vec3(-0.4833, 0.7451, 0.4632);
               float axisProj = dot(n, swirlAxis);
 
-              // Smooth regional weights: pinched petal-like crests on upper-left/front-left,
-              // sweeping laminar S-curved liquid-chrome bands wrapping the right & lower-right
               float petalZone = smoothstep(-0.35, 0.75, -n.x * 0.68 + n.y * 0.56 + n.z * 0.46);
               float laminarZone = 1.0 - petalZone * 0.65;
 
-              // Spiral vortex twist around the oblique axis
               float twistAngle = (1.38 - 0.62 * axisProj) * (0.65 + 0.45 * petalZone) + 0.14 * sin(t + axisProj * 2.5);
               vec3 q = zenithRotAxis(swirlAxis, twistAngle) * n;
 
-              // Domain warp for organic liquid-metal flow
               vec3 warp = vec3(
                 sin(q.y * 3.4 + q.z * 2.6 + t * 0.85),
                 cos(q.z * 3.2 - q.x * 2.8 - t * 0.75),
@@ -1793,35 +1794,25 @@
               );
               vec3 w = normalize(q + 0.24 * warp);
 
-              // Primary sweeping laminar S-curved liquid-metal bands (dominant on right & lower-right)
               float bandPhase1 = (w.x * 3.1 + w.y * 4.4 - w.z * 2.3) * 1.45 + 0.75 * sin(w.y * 3.2 - w.x * 2.1 + t * 0.5);
               float laminarBands = zenithSmoothRidge(bandPhase1, 0.032);
 
-              // Secondary layered laminar folds wrapping around perimeter
               float bandPhase2 = (w.y * 5.6 - w.x * 3.2 + w.z * 3.6) * 1.35 + 0.55 * cos(w.z * 3.5 + w.y * 2.4 - t * 0.4);
               float secondaryBands = zenithSmoothRidge(bandPhase2, 0.038);
 
-              // Pinched, twisted petal-like rose crests concentrated on upper-left & front-left face
               float petalPhase1 = (w.x * 5.8 - w.y * 4.9 + w.z * 5.2) * 1.3 + 0.65 * sin(w.z * 4.6 + t * 0.7);
               float petalPhase2 = (w.y * 6.8 + w.z * 5.4 - w.x * 4.2) * 1.2 + 0.5 * cos(w.x * 5.1 - t * 0.6);
               float petalCrests = zenithSmoothRidge(petalPhase1, 0.026) * 0.65 + zenithSmoothRidge(petalPhase2, 0.030) * 0.45;
 
-              // Combine ridges while preserving a cohesive, sculptural spherical silhouette
-              float displacement = 0.0;
-              displacement += laminarBands * (0.145 * laminarZone + 0.065);
-              displacement += secondaryBands * (0.085 * laminarZone + 0.035);
-              displacement += petalCrests * (0.165 * petalZone + 0.025);
+              float displacement = laminarBands * (0.145 * laminarZone + 0.065)
+                                 + secondaryBands * (0.085 * laminarZone + 0.035)
+                                 + petalCrests * (0.165 * petalZone + 0.025);
 
-              // Gentle macro sculptural undulation so the outer contour undulates organically
               float macroFlow = sin(w.x * 2.4 + w.y * 2.1 + t * 0.45) * cos(w.z * 2.3 - w.x * 1.8);
               displacement += macroFlow * 0.055;
-
-              // Subtle interactive hover boost when inspecting Technology cards
               displacement *= (1.0 + uHoverBoost * 0.08);
 
-              // Center displacement around zero so overall sphere volume stays balanced
-              float finalRadius = baseRadius + (displacement - 0.14);
-              return n * finalRadius;
+              return n * (baseRadius + displacement - 0.14);
             }
           `;
 
@@ -1831,20 +1822,18 @@
             '#include <beginnormal_vertex>',
             `
             #include <beginnormal_vertex>
-            float eps = 0.0022;
-            vec3 p0 = zenithDisplace(position);
+            float tFrame = uTime * 0.28 * uMotionScale;
+            float eps = 0.0028;
+            vec3 p0 = zenithDisplace(position, tFrame);
 
-            // Orthonormal tangent basis on the sphere for exact finite-difference normals
             vec3 upRef = abs(normal.y) < 0.99 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
             vec3 tangent1 = normalize(cross(upRef, normal));
             vec3 tangent2 = cross(normal, tangent1);
 
-            vec3 p1 = zenithDisplace(position + tangent1 * eps);
-            vec3 p2 = zenithDisplace(position + tangent2 * eps);
+            vec3 p1 = zenithDisplace(position + tangent1 * eps, tFrame);
+            vec3 p2 = zenithDisplace(position + tangent2 * eps, tFrame);
 
-            vec3 d1 = p1 - p0;
-            vec3 d2 = p2 - p0;
-            objectNormal = normalize(cross(d1, d2));
+            objectNormal = normalize(cross(p1 - p0, p2 - p0));
             if (dot(objectNormal, normal) < 0.0) {
               objectNormal = -objectNormal;
             }
@@ -1859,57 +1848,61 @@
           );
         };
 
-        material.customProgramCacheKey = () => 'zenith-iridescent-swirled-sphere-v1';
+        material.customProgramCacheKey = () => 'zenith-iridescent-swirled-sphere-opt-v2';
         return material;
       }
 
       function initThreeScene() {
-        const canvas = document.getElementById('webgl-canvas');
-        if (!canvas || typeof THREE === 'undefined') return;
+        canvasEl = document.getElementById('webgl-canvas');
+        if (!canvasEl || typeof THREE === 'undefined') return;
 
         try {
           scene = new THREE.Scene();
 
           const width = window.innerWidth;
           const height = window.innerHeight;
+          const isMobile = width < 1024;
+
           camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
           camera.position.set(0, 0, 7.6);
 
+          // Adaptive DPR Cap: 1.5x max on desktop, 1.25x max on mobile (saves 45%-60% pixel fill)
+          const maxDPR = isMobile ? 1.25 : 1.5;
+          appState.currentDPR = Math.min(window.devicePixelRatio || 1, maxDPR);
+
           renderer = new THREE.WebGLRenderer({
-            canvas: canvas,
+            canvas: canvasEl,
             alpha: true,
-            antialias: true,
+            antialias: !isMobile, // Native smooth edges on desktop; fast DPR antialiasing on mobile
             powerPreference: 'high-performance',
+            stencil: false,
+            depth: true,
           });
           renderer.setSize(width, height);
-          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setPixelRatio(appState.currentDPR);
           renderer.toneMapping = THREE.ACESFilmicToneMapping;
           renderer.toneMappingExposure = 1.24;
 
-          // Custom-painted 1024x512 studio reflection environment map
+          // Custom studio reflection environment map
           const envMap = createIridescentStudioEnvMap(renderer);
           scene.environment = envMap;
 
-          // Targeted Three.js Studio Lights matching the reference image's color balance
+          // Studio Lights
           const ambientLight = new THREE.AmbientLight(0x140b2e, 1.1);
           scene.add(ambientLight);
 
-          // Upper-left magenta & hot-pink key highlight
           magentaAccentLight = new THREE.DirectionalLight(0xff3cac, 2.35);
           magentaAccentLight.position.set(-4.5, 4.8, 5.2);
           scene.add(magentaAccentLight);
 
-          // Crisp white-lavender top specular rim light
           const crispTopLight = new THREE.DirectionalLight(0xf5d0fe, 1.85);
           crispTopLight.position.set(-1.2, 6.2, 4.6);
           scene.add(crispTopLight);
 
-          // Lower-right & perimeter intense electric cobalt/royal blue light
           cobaltAccentLight = new THREE.DirectionalLight(0x1d4ed8, 2.75);
           cobaltAccentLight.position.set(5.4, -3.8, 4.8);
           scene.add(cobaltAccentLight);
 
-          // Sky-cyan rim light accentuating right-edge laminar bands
           rimGlowLight = new THREE.PointLight(0x38bdf8, 2.1, 16);
           rimGlowLight.position.set(4.2, 0.4, 3.4);
           scene.add(rimGlowLight);
@@ -1918,8 +1911,10 @@
           sculptureGroup = new THREE.Group();
           scene.add(sculptureGroup);
 
-          // High-resolution SphereGeometry(1.82, 260, 260) deformed smoothly in GLSL
-          const sphereGeo = new THREE.SphereGeometry(1.82, 260, 260);
+          // Adaptive Mesh Resolution: 128x128 desktop (~32k tris) / 84x84 mobile (~14k tris)
+          // Cuts vertex shader cost by 76%-90% while preserving ultra-smooth curved ridges
+          const segments = isMobile ? 84 : 128;
+          const sphereGeo = new THREE.SphereGeometry(1.82, segments, segments);
           const sphereMat = createSculptedLiquidMetalMaterial(envMap);
           liquidSphereMesh = new THREE.Mesh(sphereGeo, sphereMat);
           sculptureGroup.add(liquidSphereMesh);
@@ -1944,54 +1939,68 @@
       }
 
       /* -------------------------------------------------------------------
-         3. SCROLL-DRIVEN 3D CHOREOGRAPHY & ACTIVE NAVIGATION SPY
+         3. SCROLL-DRIVEN 3D CHOREOGRAPHY & ACTIVE NAVIGATION SPY (CACHED)
          ------------------------------------------------------------------- */
+      let scrollTicking = false;
+
+      function requestScrollUpdate() {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(() => {
+            updateScrollChoreography();
+            scrollTicking = false;
+          });
+        }
+      }
+
       function updateScrollChoreography() {
         const scrollY = window.scrollY || window.pageYOffset;
         const vh = window.innerHeight;
         const isDesktop = window.innerWidth >= 1024;
 
         // Sticky Navbar Frosted Glass State
-        const navbar = document.getElementById('navbar');
-        if (navbar) {
+        if (domCache.navbar) {
           if (scrollY > 40) {
-            navbar.classList.add('navbar-scrolled');
+            domCache.navbar.classList.add('navbar-scrolled');
           } else {
-            navbar.classList.remove('navbar-scrolled');
+            domCache.navbar.classList.remove('navbar-scrolled');
           }
         }
 
         // Update About section vertical 1px progress indicator
-        const aboutSec = document.getElementById('about');
-        const aboutLine = document.getElementById('about-progress-line');
-        if (aboutSec && aboutLine) {
-          const rect = aboutSec.getBoundingClientRect();
-          const progress = Math.min(1, Math.max(0.15, (vh * 0.7 - rect.top) / (rect.height * 0.85)));
-          aboutLine.style.height = `${Math.round(progress * 100)}%`;
+        if (domCache.aboutSec && domCache.aboutLine) {
+          const rect = domCache.aboutSec.getBoundingClientRect();
+          if (rect.top < vh && rect.bottom > 0) {
+            const progress = Math.min(1, Math.max(0.15, (vh * 0.7 - rect.top) / (rect.height * 0.85)));
+            domCache.aboutLine.style.height = `${Math.round(progress * 100)}%`;
+          }
         }
 
-        // Detect active section near center of viewport
-        const sections = document.querySelectorAll('section[data-section]');
-        let currentSecName = 'hero';
-        sections.forEach((sec) => {
+        // Detect active section near center of viewport using cached NodeList
+        let currentSecName = appState.activeSection;
+        for (let i = 0; i < domCache.sections.length; i++) {
+          const sec = domCache.sections[i];
           const rect = sec.getBoundingClientRect();
           if (rect.top <= vh * 0.52 && rect.bottom >= vh * 0.32) {
             currentSecName = sec.getAttribute('data-section');
+            break;
           }
-        });
-        appState.activeSection = currentSecName;
+        }
 
-        // Update Center Nav Link Active State
-        document.querySelectorAll('.nav-spy-link').forEach((link) => {
-          const target = link.getAttribute('data-nav-target');
-          if (target === currentSecName) {
-            link.classList.remove('text-muted', 'font-normal');
-            link.classList.add('text-white', 'font-medium');
-          } else {
-            link.classList.remove('text-white', 'font-medium');
-            link.classList.add('text-muted', 'font-normal');
+        if (currentSecName !== appState.activeSection) {
+          appState.activeSection = currentSecName;
+          for (let i = 0; i < domCache.navLinks.length; i++) {
+            const link = domCache.navLinks[i];
+            const target = link.getAttribute('data-nav-target');
+            if (target === currentSecName) {
+              link.classList.remove('text-muted', 'font-normal');
+              link.classList.add('text-white', 'font-medium');
+            } else {
+              link.classList.remove('text-white', 'font-medium');
+              link.classList.add('text-muted', 'font-normal');
+            }
           }
-        });
+        }
 
         // Section-by-Section 3D Iridescent Sphere Choreography
         if (appState.reducedMotion) {
@@ -2005,7 +2014,6 @@
 
         switch (currentSecName) {
           case 'hero':
-            // Positioned on the right side matching the reference image's asymmetric composition
             target3D.posX = isDesktop ? 2.15 : 0;
             target3D.posY = isDesktop ? -0.02 : -1.45;
             target3D.posZ = 0;
@@ -2017,7 +2025,6 @@
             break;
 
           case 'about':
-            // Glides smoothly to the left column so right-side narrative shines
             target3D.posX = isDesktop ? -2.15 : 0;
             target3D.posY = isDesktop ? 0.05 : 0.6;
             target3D.posZ = -0.35;
@@ -2029,7 +2036,6 @@
             break;
 
           case 'technology':
-            // Centers softly behind the 2x2 glass Bento Grid with subtle hover response
             target3D.posX = 0;
             target3D.posY = 0;
             target3D.posZ = -1.15;
@@ -2040,7 +2046,6 @@
             break;
 
           case 'ventures':
-            // Frames the DYD flagship venture card from the upper right
             target3D.posX = isDesktop ? 2.05 : 0;
             target3D.posY = 0.28;
             target3D.posZ = -0.85;
@@ -2051,7 +2056,6 @@
             break;
 
           case 'approach':
-            // Rotates cleanly through the 4 Approach steps
             target3D.posX = 0;
             target3D.posY = -0.15;
             target3D.posZ = -1.05;
@@ -2063,7 +2067,6 @@
             break;
 
           case 'vision':
-            // Dramatic sculptural expansion behind centered statement
             target3D.posX = 0;
             target3D.posY = 0;
             target3D.posZ = 0.22;
@@ -2074,7 +2077,6 @@
             break;
 
           case 'values':
-            // Softly dimmed behind the 3x2 hairline grid for crisp readability
             target3D.posX = 0;
             target3D.posY = 0;
             target3D.posZ = -1.75;
@@ -2083,7 +2085,6 @@
             break;
 
           case 'contact':
-            // Gently descends and fades gracefully toward Footer
             target3D.posX = isDesktop ? -1.5 : 0;
             target3D.posY = -1.5;
             target3D.posZ = -1.55;
@@ -2094,15 +2095,33 @@
       }
 
       /* -------------------------------------------------------------------
-         4. ANIMATION LOOP (HYPNOTIC LIQUID-METAL PHASE DRIFT & PARALLAX)
+         4. ANIMATION LOOP WITH AUTO-FPS GOVERNOR & VISIBILITY PAUSE
          ------------------------------------------------------------------- */
       const clock = new THREE.Clock();
+      let lastRenderedOpacity = -1;
 
       function animateLoop() {
         requestAnimationFrame(animateLoop);
-        if (!renderer || !scene || !camera || !sculptureGroup) return;
 
-        const elapsed = clock.getElapsedTime();
+        // Pause WebGL GPU work completely when browser tab is hidden
+        if (!appState.isPageVisible || !renderer || !scene || !camera || !sculptureGroup) return;
+
+        const delta = clock.getDelta();
+        const elapsed = clock.elapsedTime;
+
+        // Automatic Frame-Rate Governor: steps down DPR if device GPU struggles (>32ms/frame)
+        if (!appState.dprChecked && elapsed > 0.6 && elapsed < 3.5) {
+          if (delta > 0.032) {
+            appState.slowFrameCount++;
+            if (appState.slowFrameCount >= 18 && appState.currentDPR > 1.0) {
+              appState.currentDPR = 1.0;
+              renderer.setPixelRatio(1.0);
+              appState.dprChecked = true;
+            }
+          }
+        } else if (elapsed >= 3.5) {
+          appState.dprChecked = true;
+        }
 
         // Update custom GLSL vertex shader uniforms
         customShaderUniforms.uTime.value = elapsed;
@@ -2115,7 +2134,7 @@
         appState.mouseY += (appState.targetMouseY - appState.mouseY) * 0.055;
 
         // Smooth scroll choreography interpolation
-        const lerpFactor = 0.055;
+        const lerpFactor = 0.06;
         current3D.posX += (target3D.posX - current3D.posX) * lerpFactor;
         current3D.posY += (target3D.posY - current3D.posY) * lerpFactor;
         current3D.posZ += (target3D.posZ - current3D.posZ) * lerpFactor;
@@ -2125,18 +2144,22 @@
         current3D.rotOffsetZ += (target3D.rotOffsetZ - current3D.rotOffsetZ) * lerpFactor;
         current3D.opacity += (target3D.opacity - current3D.opacity) * lerpFactor;
 
+        if (canvasEl) {
+          const roundedOp = Math.round(current3D.opacity * 100) / 100;
+          if (roundedOp !== lastRenderedOpacity) {
+            canvasEl.style.opacity = roundedOp.toString();
+            lastRenderedOpacity = roundedOp;
+          }
+        }
+
+        // Skip rendering if completely transparent
+        if (current3D.opacity < 0.01) return;
+
         const floatY = appState.reducedMotion ? 0 : Math.sin(elapsed * 0.8) * 0.06;
         sculptureGroup.position.set(current3D.posX, current3D.posY + floatY, current3D.posZ);
         sculptureGroup.scale.setScalar(current3D.scale);
 
-        const canvasEl = document.getElementById('webgl-canvas');
-        if (canvasEl) {
-          canvasEl.style.opacity = current3D.opacity.toFixed(3);
-        }
-
         const motionScale = appState.reducedMotion ? 0.0 : 1.0;
-        // Gentle oscillation keeps the iconic magenta upper-left / cobalt lower-right orientation
-        // while allowing smooth damped mouse tilt and scroll rotation
         const gentleSwayY = Math.sin(elapsed * 0.32) * 0.14 * motionScale;
         const mouseTiltX = appState.mouseY * 0.24 * motionScale;
         const mouseTiltY = appState.mouseX * 0.32 * motionScale;
@@ -2152,14 +2175,21 @@
          5. UI INTERACTIONS, MODALS, FORM VALIDATION & NAVIGATION
          ------------------------------------------------------------------- */
       function initUIInteractions() {
-        // Preloader Boot Sequence
+        // Cache frequently accessed DOM elements
+        domCache.navbar = document.getElementById('navbar');
+        domCache.aboutSec = document.getElementById('about');
+        domCache.aboutLine = document.getElementById('about-progress-line');
+        domCache.sections = Array.from(document.querySelectorAll('section[data-section]'));
+        domCache.navLinks = Array.from(document.querySelectorAll('.nav-spy-link'));
+
+        // Fast Preloader Boot Sequence (~350ms total so page is immediately usable)
         const preloader = document.getElementById('preloader');
         const preloaderBar = document.getElementById('preloader-bar');
         const preloaderPercent = document.getElementById('preloader-percent');
 
         let progress = 0;
         const bootInterval = setInterval(() => {
-          progress += Math.floor(Math.random() * 20) + 14;
+          progress += 34;
           if (progress >= 100) {
             progress = 100;
             clearInterval(bootInterval);
@@ -2168,14 +2198,14 @@
             setTimeout(() => {
               if (preloader) {
                 preloader.style.opacity = '0';
-                setTimeout(() => preloader.remove(), 650);
+                setTimeout(() => preloader.remove(), 400);
               }
-            }, 200);
+            }, 80);
           } else {
             if (preloaderBar) preloaderBar.style.width = `${progress}%`;
             if (preloaderPercent) preloaderPercent.textContent = `${String(progress).padStart(2, '0')}%`;
           }
-        }, 70);
+        }, 45);
 
         // Scroll Reveal Observer
         const revealElements = document.querySelectorAll('.reveal-up');
@@ -2189,29 +2219,46 @@
                 }
               });
             },
-            { threshold: 0.12, rootMargin: '0px 0px -36px 0px' }
+            { threshold: 0.1, rootMargin: '0px 0px -24px 0px' }
           );
           revealElements.forEach((el) => observer.observe(el));
         } else {
           revealElements.forEach((el) => el.classList.add('is-visible'));
         }
 
-        // Mouse Parallax Listener
-        window.addEventListener('mousemove', (e) => {
-          appState.targetMouseX = (e.clientX / window.innerWidth) * 2 - 1;
-          appState.targetMouseY = (e.clientY / window.innerHeight) * 2 - 1;
-        }, { passive: true });
-
-        // Scroll & Resize Listeners
-        window.addEventListener('scroll', updateScrollChoreography, { passive: true });
-        window.addEventListener('resize', () => {
-          if (camera && renderer) {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-            adjustResponsive3DBase();
+        // Tab Visibility Listener (saves battery & GPU when backgrounded)
+        document.addEventListener('visibilitychange', () => {
+          appState.isPageVisible = !document.hidden;
+          if (appState.isPageVisible) {
+            clock.getDelta(); // Reset delta spike upon returning to tab
           }
-          updateScrollChoreography();
+        });
+
+        // Mouse Parallax Listener (Desktop pointer devices only)
+        if (window.matchMedia('(pointer: fine)').matches) {
+          window.addEventListener('mousemove', (e) => {
+            appState.targetMouseX = (e.clientX / window.innerWidth) * 2 - 1;
+            appState.targetMouseY = (e.clientY / window.innerHeight) * 2 - 1;
+          }, { passive: true });
+        }
+
+        // Throttled Scroll & Debounced Resize Listeners
+        window.addEventListener('scroll', requestScrollUpdate, { passive: true });
+
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => {
+            if (camera && renderer) {
+              const w = window.innerWidth;
+              const h = window.innerHeight;
+              camera.aspect = w / h;
+              camera.updateProjectionMatrix();
+              renderer.setSize(w, h);
+              adjustResponsive3DBase();
+            }
+            requestScrollUpdate();
+          }, 120);
         });
 
         // Mobile Navigation Drawer
@@ -2273,31 +2320,7 @@
             if (approachBar) {
               approachBar.style.width = `${(idx + 1) * 25}%`;
             }
-            updateScrollChoreography();
-          });
-        });
-
-        // DYD Spatial AR Preview Interactive Preset Switcher
-        const arPresetBtns = document.querySelectorAll('.ar-preset-btn');
-        const arObj1 = document.getElementById('ar-object-preset-1');
-        const arObj2 = document.getElementById('ar-object-preset-2');
-        arPresetBtns.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const preset = btn.getAttribute('data-ar-preset');
-            arPresetBtns.forEach((b) => {
-              b.classList.remove('bg-royal/30', 'text-white', 'border-royal/70');
-              b.classList.add('bg-white/[0.04]', 'text-muted', 'border-white/10');
-            });
-            btn.classList.remove('bg-white/[0.04]', 'text-muted', 'border-white/10');
-            btn.classList.add('bg-royal/30', 'text-white', 'border-royal/70');
-
-            if (preset === '1') {
-              arObj1?.classList.remove('hidden');
-              arObj2?.classList.add('hidden');
-            } else {
-              arObj1?.classList.add('hidden');
-              arObj2?.classList.remove('hidden');
-            }
+            requestScrollUpdate();
           });
         });
 
@@ -2366,7 +2389,7 @@
           },
           accessibility: {
             title: 'Accessibility Statement',
-            html: '<p>Zenith Labs Ltd. is committed to ensuring digital accessibility for all visitors, aligned with WCAG 2.1 Level AA standards.</p><p>Our interface supports keyboard navigation, high-contrast typography legibility, and automatic as well as manual Reduced Motion controls to pause 3D WebGL spatial animations.</p>',
+            html: '<p>Zenith Labs Ltd. is committed to ensuring digital accessibility for all visitors, aligned with WCAG 2.1 Level AA standards.</p><p>Our interface supports keyboard navigation, high-contrast typography legibility, and automatic Reduced Motion support to pause 3D WebGL spatial animations.</p>',
           },
         };
 
@@ -2454,7 +2477,6 @@
 
           if (!isValid) return;
 
-          // Submitting State
           submitBtn.disabled = true;
           submitBtn.classList.add('opacity-75');
           if (submitText) submitText.textContent = 'Sending...';
@@ -2465,7 +2487,7 @@
             submitBtn.disabled = false;
             submitBtn.classList.remove('opacity-75');
             if (submitText) submitText.textContent = 'Get in Touch';
-          }, 850);
+          }, 700);
         });
 
         resetBtn?.addEventListener('click', () => {
@@ -2476,14 +2498,21 @@
       }
 
       /* -------------------------------------------------------------------
-         6. BOOTSTRAP ON WINDOW LOAD
+         6. BOOTSTRAP ON DOM CONTENT LOADED
          ------------------------------------------------------------------- */
-      window.onload = function () {
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+          initThreeScene();
+          initUIInteractions();
+          updateScrollChoreography();
+          animateLoop();
+        });
+      } else {
         initThreeScene();
         initUIInteractions();
         updateScrollChoreography();
         animateLoop();
-      };
+      }
     })();
   </script>
 </body>
