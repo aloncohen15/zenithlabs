@@ -9,7 +9,7 @@
   <!-- Google Fonts: Space Grotesk (Primary Display & Body) & JetBrains Mono (Secondary Technical Micro-Details) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -86,7 +86,7 @@
       background: rgba(29, 99, 237, 0.65);
     }
 
-    /* Reference Dot-Matrix Background Pattern with Radial Vignette Fade (GPU Composited) */
+    /* Reference Dot-Matrix Background Pattern (Zero Mask-Compositing Overhead) */
     .dot-matrix-backdrop {
       position: fixed;
       inset: 0;
@@ -100,10 +100,10 @@
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
-      background-size: 20px 20px;
-      mask-image: radial-gradient(ellipse 85% 78% at 52% 48%, rgba(0, 0, 0, 0.95) 20%, rgba(0, 0, 0, 0.35) 68%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 85% 78% at 52% 48%, rgba(0, 0, 0, 0.95) 20%, rgba(0, 0, 0, 0.35) 68%, transparent 100%);
+      background-image:
+        radial-gradient(ellipse 85% 78% at 52% 48%, rgba(5, 6, 8, 0) 25%, rgba(5, 6, 8, 0.88) 85%, #050608 100%),
+        radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px);
+      background-size: 100% 100%, 20px 20px;
       transform: translateZ(0);
     }
 
@@ -114,8 +114,7 @@
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(circle at 72% 50%, rgba(124, 58, 237, 0.14) 0%, rgba(37, 99, 235, 0.10) 26%, rgba(5, 6, 8, 0) 60%),
-        radial-gradient(circle at 22% 48%, rgba(255, 255, 255, 0.02) 0%, transparent 50%);
+        radial-gradient(circle at 72% 50%, rgba(124, 58, 237, 0.14) 0%, rgba(37, 99, 235, 0.10) 26%, rgba(5, 6, 8, 0) 60%);
       transform: translateZ(0);
     }
 
@@ -146,12 +145,10 @@
       background-clip: text;
     }
 
-    /* Reference Status Pill Badge */
+    /* Lightweight Dark Pill Badge (No Expensive Backdrop Blur Re-sampling) */
     .status-pill-badge {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(18, 22, 32, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     /* Reference Primary Royal Blue Button */
@@ -182,30 +179,25 @@
       border-color: rgba(255, 255, 255, 0.45);
     }
 
-    /* Sticky Navbar Scrolled State */
+    /* Sticky Navbar Scrolled State (Fast Solid-Translucent Layer) */
     .navbar-scrolled {
-      background: rgba(5, 6, 8, 0.86);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(5, 6, 8, 0.94);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    /* GPU-Optimized Dark Glassmorphism Card Surface (Lighter Blur Radius + Richer Translucent Fill) */
+    /* Ultra-Fast Dark Obsidian Card Surface (Zero Scroll-Blur Lag) */
     .glass-surface {
       position: relative;
-      background: rgba(11, 14, 20, 0.82);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: linear-gradient(155deg, rgba(16, 20, 30, 0.93) 0%, rgba(9, 12, 18, 0.96) 100%);
       border: 1px solid rgba(255, 255, 255, 0.09);
-      box-shadow: 0 20px 50px -16px rgba(0, 0, 0, 0.78), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.35s ease;
+      box-shadow: 0 18px 42px -16px rgba(0, 0, 0, 0.8), inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, background-color 0.25s ease;
     }
 
     .glass-card-interactive:hover {
-      background: rgba(16, 21, 32, 0.9);
+      background: linear-gradient(155deg, rgba(22, 28, 42, 0.96) 0%, rgba(12, 16, 25, 0.98) 100%);
       border-color: rgba(255, 255, 255, 0.24);
       transform: translateY(-3px);
-      box-shadow: 0 24px 55px -12px rgba(29, 99, 237, 0.16), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
     }
 
     /* Scroll Reveal Choreography */
@@ -794,11 +786,9 @@
 
                           <!-- Modern Charcoal-Grey 3-Seater Sofa (Right) -->
                           <ellipse cx="268" cy="182" rx="98" ry="11" fill="rgba(25,20,15,0.26)" />
-                          <!-- Sofa Backrest & Arms -->
                           <rect x="176" y="72" width="174" height="62" rx="12" fill="url(#dydSofaFabric)" />
                           <rect x="166" y="96" width="22" height="76" rx="8" fill="#5B626E" />
                           <rect x="342" y="96" width="24" height="76" rx="8" fill="#525864" />
-                          <!-- Sofa Seat Cushions & Base -->
                           <rect x="184" y="124" width="162" height="32" rx="6" fill="#78808C" />
                           <line x1="238" y1="125" x2="238" y2="155" stroke="#4B5563" stroke-width="1.2" />
                           <line x1="292" y1="125" x2="292" y2="155" stroke="#4B5563" stroke-width="1.2" />
@@ -1563,8 +1553,6 @@
         targetMouseY: 0,
         isPageVisible: true,
         currentDPR: 1,
-        slowFrameCount: 0,
-        dprChecked: false,
       };
 
       if (appState.reducedMotion) {
@@ -1574,12 +1562,12 @@
       /* -------------------------------------------------------------------
          2. THREE.JS SCULPTURAL IRIDESCENT LIQUID-METAL SWIRLED SPHERE
          ------------------------------------------------------------------- */
-      let scene, camera, renderer, sculptureGroup;
+      let scene, camera, renderer, sculptureGroup, clock;
       let liquidSphereMesh, rimGlowLight, magentaAccentLight, cobaltAccentLight;
       let canvasEl = null;
 
       // Cached DOM Elements for Zero-Overhead Scroll Updates
-      let domCache = {
+      const domCache = {
         navbar: null,
         aboutSec: null,
         aboutLine: null,
@@ -1617,8 +1605,6 @@
 
       /**
        * Generates a 512x256 studio reflection environment map processed via PMREM.
-       * 512x256 cuts environment texture upload & PMREM convolution time by 75%
-       * with identical smooth softbox gradients.
        */
       function createIridescentStudioEnvMap(webglRenderer) {
         const canvas = document.createElement('canvas');
@@ -1732,20 +1718,15 @@
       }
 
       /**
-       * GPU-Optimized Sculpted Liquid-Metal Material:
-       * Uses streamlined GLSL trigonometry and precomputed phase offsets to keep
-       * 3-tap normal estimation silky-smooth at 60 FPS across desktop & mobile GPUs.
+       * Ultra-Fast Sculpted Liquid-Metal Material
        */
       function createSculptedLiquidMetalMaterial(envMap) {
-        const material = new THREE.MeshPhysicalMaterial({
-          color: 0xd8c8ff,
+        const material = new THREE.MeshStandardMaterial({
+          color: 0xe2d4ff,
           metalness: 0.96,
-          roughness: 0.065,
-          clearcoat: 1.0,
-          clearcoatRoughness: 0.04,
-          reflectivity: 1.0,
+          roughness: 0.075,
           envMap: envMap,
-          envMapIntensity: 1.45,
+          envMapIntensity: 1.6,
         });
 
         material.onBeforeCompile = (shader) => {
@@ -1769,13 +1750,14 @@
               );
             }
 
-            float zenithSmoothRidge(float phase, float sharpness) {
+            float zenithFastRidge(float phase, float sharpness) {
               float s = sin(phase);
-              return 1.0 - sqrt(s * s + sharpness);
+              float s2 = s * s;
+              return 1.0 - (s2 / (s2 + sharpness + 0.16));
             }
 
             vec3 zenithDisplace(vec3 p, float t) {
-              float baseRadius = length(p);
+              float baseRadius = max(length(p), 0.0001);
               vec3 n = p / baseRadius;
 
               const vec3 swirlAxis = vec3(-0.4833, 0.7451, 0.4632);
@@ -1795,14 +1777,14 @@
               vec3 w = normalize(q + 0.24 * warp);
 
               float bandPhase1 = (w.x * 3.1 + w.y * 4.4 - w.z * 2.3) * 1.45 + 0.75 * sin(w.y * 3.2 - w.x * 2.1 + t * 0.5);
-              float laminarBands = zenithSmoothRidge(bandPhase1, 0.032);
+              float laminarBands = zenithFastRidge(bandPhase1, 0.032);
 
               float bandPhase2 = (w.y * 5.6 - w.x * 3.2 + w.z * 3.6) * 1.35 + 0.55 * cos(w.z * 3.5 + w.y * 2.4 - t * 0.4);
-              float secondaryBands = zenithSmoothRidge(bandPhase2, 0.038);
+              float secondaryBands = zenithFastRidge(bandPhase2, 0.038);
 
               float petalPhase1 = (w.x * 5.8 - w.y * 4.9 + w.z * 5.2) * 1.3 + 0.65 * sin(w.z * 4.6 + t * 0.7);
               float petalPhase2 = (w.y * 6.8 + w.z * 5.4 - w.x * 4.2) * 1.2 + 0.5 * cos(w.x * 5.1 - t * 0.6);
-              float petalCrests = zenithSmoothRidge(petalPhase1, 0.026) * 0.65 + zenithSmoothRidge(petalPhase2, 0.030) * 0.45;
+              float petalCrests = zenithFastRidge(petalPhase1, 0.026) * 0.65 + zenithFastRidge(petalPhase2, 0.030) * 0.45;
 
               float displacement = laminarBands * (0.145 * laminarZone + 0.065)
                                  + secondaryBands * (0.085 * laminarZone + 0.035)
@@ -1823,7 +1805,7 @@
             `
             #include <beginnormal_vertex>
             float tFrame = uTime * 0.28 * uMotionScale;
-            float eps = 0.0028;
+            float eps = 0.0032;
             vec3 p0 = zenithDisplace(position, tFrame);
 
             vec3 upRef = abs(normal.y) < 0.99 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
@@ -1848,7 +1830,7 @@
           );
         };
 
-        material.customProgramCacheKey = () => 'zenith-iridescent-swirled-sphere-opt-v2';
+        material.customProgramCacheKey = () => 'zenith-iridescent-swirled-sphere-fast-v4';
         return material;
       }
 
@@ -1857,6 +1839,7 @@
         if (!canvasEl || typeof THREE === 'undefined') return;
 
         try {
+          clock = new THREE.Clock();
           scene = new THREE.Scene();
 
           const width = window.innerWidth;
@@ -1866,40 +1849,32 @@
           camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
           camera.position.set(0, 0, 7.6);
 
-          // Adaptive DPR Cap: 1.5x max on desktop, 1.25x max on mobile (saves 45%-60% pixel fill)
-          const maxDPR = isMobile ? 1.25 : 1.5;
-          appState.currentDPR = Math.min(window.devicePixelRatio || 1, maxDPR);
+          appState.currentDPR = 1.0;
 
           renderer = new THREE.WebGLRenderer({
             canvas: canvasEl,
             alpha: true,
-            antialias: !isMobile, // Native smooth edges on desktop; fast DPR antialiasing on mobile
+            antialias: true,
             powerPreference: 'high-performance',
             stencil: false,
             depth: true,
           });
           renderer.setSize(width, height);
-          renderer.setPixelRatio(appState.currentDPR);
+          renderer.setPixelRatio(1.0);
           renderer.toneMapping = THREE.ACESFilmicToneMapping;
           renderer.toneMappingExposure = 1.24;
 
-          // Custom studio reflection environment map
           const envMap = createIridescentStudioEnvMap(renderer);
           scene.environment = envMap;
 
-          // Studio Lights
-          const ambientLight = new THREE.AmbientLight(0x140b2e, 1.1);
+          const ambientLight = new THREE.AmbientLight(0x180e38, 1.25);
           scene.add(ambientLight);
 
-          magentaAccentLight = new THREE.DirectionalLight(0xff3cac, 2.35);
+          magentaAccentLight = new THREE.DirectionalLight(0xff3cac, 2.5);
           magentaAccentLight.position.set(-4.5, 4.8, 5.2);
           scene.add(magentaAccentLight);
 
-          const crispTopLight = new THREE.DirectionalLight(0xf5d0fe, 1.85);
-          crispTopLight.position.set(-1.2, 6.2, 4.6);
-          scene.add(crispTopLight);
-
-          cobaltAccentLight = new THREE.DirectionalLight(0x1d4ed8, 2.75);
+          cobaltAccentLight = new THREE.DirectionalLight(0x1d4ed8, 2.85);
           cobaltAccentLight.position.set(5.4, -3.8, 4.8);
           scene.add(cobaltAccentLight);
 
@@ -1907,13 +1882,10 @@
           rimGlowLight.position.set(4.2, 0.4, 3.4);
           scene.add(rimGlowLight);
 
-          // Root Group for Iridescent Liquid-Metal Swirled Sphere
           sculptureGroup = new THREE.Group();
           scene.add(sculptureGroup);
 
-          // Adaptive Mesh Resolution: 128x128 desktop (~32k tris) / 84x84 mobile (~14k tris)
-          // Cuts vertex shader cost by 76%-90% while preserving ultra-smooth curved ridges
-          const segments = isMobile ? 84 : 128;
+          const segments = isMobile ? 60 : 96;
           const sphereGeo = new THREE.SphereGeometry(1.82, segments, segments);
           const sphereMat = createSculptedLiquidMetalMaterial(envMap);
           liquidSphereMesh = new THREE.Mesh(sphereGeo, sphereMat);
@@ -1958,7 +1930,6 @@
         const vh = window.innerHeight;
         const isDesktop = window.innerWidth >= 1024;
 
-        // Sticky Navbar Frosted Glass State
         if (domCache.navbar) {
           if (scrollY > 40) {
             domCache.navbar.classList.add('navbar-scrolled');
@@ -1967,7 +1938,6 @@
           }
         }
 
-        // Update About section vertical 1px progress indicator
         if (domCache.aboutSec && domCache.aboutLine) {
           const rect = domCache.aboutSec.getBoundingClientRect();
           if (rect.top < vh && rect.bottom > 0) {
@@ -1976,7 +1946,6 @@
           }
         }
 
-        // Detect active section near center of viewport using cached NodeList
         let currentSecName = appState.activeSection;
         for (let i = 0; i < domCache.sections.length; i++) {
           const sec = domCache.sections[i];
@@ -2002,7 +1971,6 @@
           }
         }
 
-        // Section-by-Section 3D Iridescent Sphere Choreography
         if (appState.reducedMotion) {
           target3D.posX = isDesktop ? 2.15 : 0;
           target3D.posY = isDesktop ? -0.02 : -1.25;
@@ -2095,46 +2063,32 @@
       }
 
       /* -------------------------------------------------------------------
-         4. ANIMATION LOOP WITH AUTO-FPS GOVERNOR & VISIBILITY PAUSE
+         4. ANIMATION LOOP WITH 45-FPS CAP & SMART BACKGROUND PAUSE
          ------------------------------------------------------------------- */
-      const clock = new THREE.Clock();
+      let lastFrameTime = 0;
       let lastRenderedOpacity = -1;
+      const TARGET_FRAME_MS = 1000 / 45;
 
-      function animateLoop() {
+      function animateLoop(now) {
         requestAnimationFrame(animateLoop);
 
-        // Pause WebGL GPU work completely when browser tab is hidden
-        if (!appState.isPageVisible || !renderer || !scene || !camera || !sculptureGroup) return;
+        if (!appState.isPageVisible || !renderer || !scene || !camera || !sculptureGroup || !clock) return;
 
-        const delta = clock.getDelta();
-        const elapsed = clock.elapsedTime;
+        const currentTime = typeof now === 'number' ? now : performance.now();
+        if (currentTime - lastFrameTime < TARGET_FRAME_MS) return;
+        lastFrameTime = currentTime;
 
-        // Automatic Frame-Rate Governor: steps down DPR if device GPU struggles (>32ms/frame)
-        if (!appState.dprChecked && elapsed > 0.6 && elapsed < 3.5) {
-          if (delta > 0.032) {
-            appState.slowFrameCount++;
-            if (appState.slowFrameCount >= 18 && appState.currentDPR > 1.0) {
-              appState.currentDPR = 1.0;
-              renderer.setPixelRatio(1.0);
-              appState.dprChecked = true;
-            }
-          }
-        } else if (elapsed >= 3.5) {
-          appState.dprChecked = true;
-        }
+        const elapsed = clock.getElapsedTime();
 
-        // Update custom GLSL vertex shader uniforms
         customShaderUniforms.uTime.value = elapsed;
         customShaderUniforms.uMotionScale.value = appState.reducedMotion ? 0.0 : 1.0;
         const targetHoverBoost = appState.hoveredTech ? 1.0 : 0.0;
         customShaderUniforms.uHoverBoost.value += (targetHoverBoost - customShaderUniforms.uHoverBoost.value) * 0.08;
 
-        // Smooth mouse interpolation
-        appState.mouseX += (appState.targetMouseX - appState.mouseX) * 0.055;
-        appState.mouseY += (appState.targetMouseY - appState.mouseY) * 0.055;
+        appState.mouseX += (appState.targetMouseX - appState.mouseX) * 0.06;
+        appState.mouseY += (appState.targetMouseY - appState.mouseY) * 0.06;
 
-        // Smooth scroll choreography interpolation
-        const lerpFactor = 0.06;
+        const lerpFactor = 0.08;
         current3D.posX += (target3D.posX - current3D.posX) * lerpFactor;
         current3D.posY += (target3D.posY - current3D.posY) * lerpFactor;
         current3D.posZ += (target3D.posZ - current3D.posZ) * lerpFactor;
@@ -2145,15 +2099,14 @@
         current3D.opacity += (target3D.opacity - current3D.opacity) * lerpFactor;
 
         if (canvasEl) {
-          const roundedOp = Math.round(current3D.opacity * 100) / 100;
+          const roundedOp = Math.round(current3D.opacity * 20) / 20;
           if (roundedOp !== lastRenderedOpacity) {
             canvasEl.style.opacity = roundedOp.toString();
             lastRenderedOpacity = roundedOp;
           }
         }
 
-        // Skip rendering if completely transparent
-        if (current3D.opacity < 0.01) return;
+        if (current3D.opacity < 0.22) return;
 
         const floatY = appState.reducedMotion ? 0 : Math.sin(elapsed * 0.8) * 0.06;
         sculptureGroup.position.set(current3D.posX, current3D.posY + floatY, current3D.posZ);
@@ -2175,14 +2128,13 @@
          5. UI INTERACTIONS, MODALS, FORM VALIDATION & NAVIGATION
          ------------------------------------------------------------------- */
       function initUIInteractions() {
-        // Cache frequently accessed DOM elements
         domCache.navbar = document.getElementById('navbar');
         domCache.aboutSec = document.getElementById('about');
         domCache.aboutLine = document.getElementById('about-progress-line');
         domCache.sections = Array.from(document.querySelectorAll('section[data-section]'));
         domCache.navLinks = Array.from(document.querySelectorAll('.nav-spy-link'));
 
-        // Fast Preloader Boot Sequence (~350ms total so page is immediately usable)
+        // Fast Preloader Boot Sequence
         const preloader = document.getElementById('preloader');
         const preloaderBar = document.getElementById('preloader-bar');
         const preloaderPercent = document.getElementById('preloader-percent');
@@ -2226,16 +2178,16 @@
           revealElements.forEach((el) => el.classList.add('is-visible'));
         }
 
-        // Tab Visibility Listener (saves battery & GPU when backgrounded)
+        // Tab Visibility Listener
         document.addEventListener('visibilitychange', () => {
           appState.isPageVisible = !document.hidden;
-          if (appState.isPageVisible) {
-            clock.getDelta(); // Reset delta spike upon returning to tab
+          if (appState.isPageVisible && clock) {
+            clock.getDelta();
           }
         });
 
         // Mouse Parallax Listener (Desktop pointer devices only)
-        if (window.matchMedia('(pointer: fine)').matches) {
+        if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
           window.addEventListener('mousemove', (e) => {
             appState.targetMouseX = (e.clientX / window.innerWidth) * 2 - 1;
             appState.targetMouseY = (e.clientY / window.innerHeight) * 2 - 1;
@@ -2287,7 +2239,7 @@
         mobileCloseBtn?.addEventListener('click', closeMobileMenu);
         mobileNavLinks.forEach((link) => link.addEventListener('click', closeMobileMenu));
 
-        // Technology Bento Cards Hover -> Subtle 3D Accent & Sculpt Response
+        // Technology Bento Cards Hover
         document.querySelectorAll('.tech-bento-card').forEach((card) => {
           card.addEventListener('mouseenter', () => {
             appState.hoveredTech = card.getAttribute('data-tech-card');
@@ -2311,7 +2263,7 @@
           });
         });
 
-        // Approach Steps Hover -> Progress Line & 90-Degree 3D Rotation Step
+        // Approach Steps Hover
         const approachBar = document.getElementById('approach-progress-bar');
         document.querySelectorAll('.approach-step-card').forEach((stepCard) => {
           stepCard.addEventListener('mouseenter', () => {
@@ -2372,7 +2324,7 @@
           document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
         });
 
-        // Legal Modal Reader (Privacy Policy, Terms of Use, Accessibility)
+        // Legal Modal Reader
         const legalModal = document.getElementById('legal-modal');
         const legalTitle = document.getElementById('legal-modal-title');
         const legalBody = document.getElementById('legal-modal-body');
@@ -2500,18 +2452,17 @@
       /* -------------------------------------------------------------------
          6. BOOTSTRAP ON DOM CONTENT LOADED
          ------------------------------------------------------------------- */
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => {
-          initThreeScene();
-          initUIInteractions();
-          updateScrollChoreography();
-          animateLoop();
-        });
-      } else {
+      function bootstrapApp() {
         initThreeScene();
         initUIInteractions();
         updateScrollChoreography();
-        animateLoop();
+        requestAnimationFrame(animateLoop);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootstrapApp);
+      } else {
+        bootstrapApp();
       }
     })();
   </script>
