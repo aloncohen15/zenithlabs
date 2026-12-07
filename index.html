@@ -727,117 +727,6 @@
       </div>
     </section>
 
-        <!-- ===================================================================
-         ADDED SECTION — PLAYHOUSE ARCADE SHOWCASE (#playhouse-arcade)
-         =================================================================== -->
-    <section id="playhouse-arcade" data-section="ventures" class="perf-section relative py-20 md:py-32 px-5 md:px-10 lg:px-12">
-      <div class="max-w-[1280px] mx-auto">
-        <div class="glass-surface rounded-3xl p-6 sm:p-10 lg:p-12 flex flex-col gap-8 lg:gap-10">
-
-          <!-- BAGIAN ATAS: Video Besar Full-Width & Otomatis Memutar (Autoplay) -->
-          <div class="w-full flex flex-col gap-3.5">
-            <div class="relative w-full rounded-2xl overflow-hidden border border-white/15 bg-[#0C0F17] shadow-[0_24px_60px_-12px_rgba(0,0,0,0.85)] aspect-video">
-              
-              <!-- OPSI A: Video Lokal (.mp4) Otomatis Jalan Tanpa Klik Play -->
-              <video
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="auto"
-                poster="./playhouse-arcade.png"
-                class="w-full h-full object-cover block"
-              >
-                <source src="./playhouse-arcade.mp4" type="video/mp4" />
-                Your browser does not support the HTML5 video player.
-              </video>
-
-              <!-- OPSI B: Jika memakai YouTube Autoplay, hapus tag <video> di atas dan aktifkan <iframe> di bawah ini (ganti VIDEO_ID):
-              <iframe
-                src="https://www.youtube.com/embed/VIDEO_ID?autoplay=1&mute=1&loop=1&playlist=VIDEO_ID&rel=0"
-                title="Playhouse Arcade Gameplay"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen
-                class="w-full h-full border-0"
-              ></iframe>
-              -->
-
-            </div>
-
-            <!-- Bar Info Platform di Bawah Video -->
-            <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 font-mono text-[11px] text-silver">
-              <span>PLATFORM: DESKTOP &amp; MOBILE</span>
-              <span class="text-emeraldglow">9 ARCADE GAMES · LIVE GAMEPLAY</span>
-            </div>
-          </div>
-
-          <!-- BAGIAN BAWAH: Detail About Playhouse Arcade & 8 Key Features -->
-          <div class="w-full flex flex-col items-start border-t border-white/10 pt-8">
-            <div class="reveal-up status-pill-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-[11px] tracking-[0.15em] uppercase text-silver mb-5">
-              <span class="w-1.5 h-1.5 rounded-full bg-emeraldglow"></span>
-              <span>GAMING VENTURE</span>
-            </div>
-
-            <h3 class="reveal-up reveal-delay-1 font-display font-semibold text-2xl sm:text-3xl lg:text-[38px] leading-[1.15] tracking-tight text-white mb-4">
-              About Playhouse Arcade
-            </h3>
-
-            <p class="reveal-up reveal-delay-2 text-muted text-[15px] sm:text-[16px] leading-[1.7] max-w-4xl mb-8">
-              Playhouse Arcade is an exciting online gaming platform featuring 9 fun arcade games. Explore new worlds, compete with other players, earn rewards, unlock unique skins, and connect with friends. Build clans, set world records, and climb the rankings to become a legend. Play anytime on desktop or mobile!
-            </p>
-
-            <!-- Key Features Heading -->
-            <div class="reveal-up reveal-delay-2 font-mono text-xs uppercase tracking-[0.16em] text-silver mb-4">
-              Key Features
-            </div>
-
-            <!-- 8 Key Features dalam Grid 4 Kolom Rapi di Bawah Video -->
-            <div class="reveal-up reveal-delay-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 w-full mb-8 text-sm">
-              <div class="rounded-xl bg-white/[0.03] border border-white/10 p-4">
-                <div class="font-medium text-white">9 Exciting Games</div>
-                <div class="text-xs text-muted mt-1">Enjoy a variety of arcade games.</div>
-              </div>
-              <div class="rounded-xl bg-white/[0.03] border border-white/10 p-4">
-                <div class="font-medium text-white">Explore New Worlds</div>
-                <div class="text-xs text-muted mt-1">Discover fun and exciting environments.</div>
-              </div>
-              <div class="rounded-xl bg-white/[0.03] border border-white/10 p-4">
-                <div class="font-medium text-white">Competitive Battles</div>
-                <div class="text-xs text-muted mt-1">Challenge other players and win.</div>
-              </div>
-              <div class="rounded-xl bg-white/[0.03] border border-white/10 p-4">
-                <div class="font-medium text-white">Earn Rewards</div>
-                <div class="text-xs text-muted mt-1">Collect coins, diamonds, and prizes.</div>
-              </div>
-              <div class="rounded-xl bg-white/[0.03] border border-white/10 p-4">
-                <div class="font-medium text-white">Unlock Skins</div>
-                <div class="text-xs text-muted mt-1">Customize your character.</div>
-              </div>
-              <div class="rounded-xl bg-white/[0.03] border border-white/10 p-4">
-                <div class="font-medium text-white">Social Connection</div>
-                <div class="text-xs text-muted mt-1">Connect with friends and build clans.</div>
-              </div>
-              <div class="rounded-xl bg-white/[0.03] border border-white/10 p-4">
-                <div class="font-medium text-white">Global Rankings</div>
-                <div class="text-xs text-muted mt-1">Set records and climb the leaderboard.</div>
-              </div>
-              <div class="rounded-xl bg-white/[0.03] border border-white/10 p-4">
-                <div class="font-medium text-white">Cross-Platform</div>
-                <div class="text-xs text-muted mt-1">Play on desktop and mobile.</div>
-              </div>
-            </div>
-
-            <a href="#contact" class="reveal-up reveal-delay-3 btn-royal-primary inline-flex items-center gap-2 px-6 py-3 text-[14px] font-medium">
-              <span>Explore Playhouse Arcade</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
     <!-- ===================================================================
          SECTION 05 — OUR VENTURES (#ventures)
          =================================================================== -->
@@ -957,11 +846,109 @@
           </div>
         </div>
 
+                <!-- 02. VENTURE CARD: Playhouse Arcade (Under DYD) -->
+        <div id="playhouse-arcade" class="reveal-up glass-surface rounded-3xl p-6 sm:p-10 lg:p-12 mb-8 overflow-hidden flex flex-col gap-8 lg:gap-10">
+          <!-- BAGIAN ATAS: Video Besar Full-Width & Otomatis Jalan (Autoplay) -->
+          <div class="w-full flex flex-col gap-3.5">
+            <div class="relative w-full rounded-2xl overflow-hidden border border-white/15 bg-[#0C0F17] shadow-[0_24px_60px_-12px_rgba(0,0,0,0.85)] aspect-video">
+              <video
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+                poster="./playhouse-arcade.png"
+                class="w-full h-full object-cover block"
+              >
+                <source src="./playhouse-arcade.mp4" type="video/mp4" />
+                Your browser does not support the HTML5 video player.
+              </video>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 font-mono text-[11px] text-silver">
+              <span>PLATFORM: DESKTOP &amp; MOBILE</span>
+              <span class="text-emeraldglow">9 ARCADE GAMES · LIVE GAMEPLAY</span>
+            </div>
+          </div>
+
+          <!-- BAGIAN BAWAH: Detail About Playhouse Arcade & 8 Key Features -->
+          <div class="w-full flex flex-col items-start border-t border-white/10 pt-8">
+            <div class="status-pill-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-[11px] tracking-[0.15em] uppercase text-silver mb-5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emeraldglow"></span>
+              <span>02 / GAMING VENTURE</span>
+            </div>
+
+            <h3 class="font-display font-semibold text-3xl sm:text-4xl lg:text-[40px] leading-[1.12] tracking-tight text-white mb-4">
+              Playhouse Arcade
+            </h3>
+
+            <p class="font-display font-medium text-lg text-silver mb-3">
+              About Playhouse Arcade
+            </p>
+
+            <p class="text-muted text-[15px] sm:text-[16px] leading-[1.7] max-w-4xl mb-7">
+              Playhouse Arcade is an exciting online gaming platform featuring 9 fun arcade games. Explore new worlds, compete with other players, earn rewards, unlock unique skins, and connect with friends. Build clans, set world records, and climb the rankings to become a legend. Play anytime on desktop or mobile!
+            </p>
+
+            <!-- Industry & Origin Line -->
+            <div class="w-full border-y border-white/10 py-3 mb-7 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-silver/85">
+              <span>INDUSTRY: INTERACTIVE GAMING &amp; DIGITAL ENTERTAINMENT</span>
+              <span class="text-dimmed">DEVELOPED BY ZENITH LABS</span>
+            </div>
+
+            <!-- Key Features Heading -->
+            <div class="font-mono text-xs uppercase tracking-[0.16em] text-silver mb-4">
+              Key Features
+            </div>
+
+            <!-- 8 Key Features Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 w-full mb-8 text-sm">
+              <div class="rounded-xl bg-white/[0.03] border border-white/10 p-4">
+                <div class="font-medium text-white">9 Exciting Games</div>
+                <div class="text-xs text-muted mt-1">Enjoy a variety of arcade games.</div>
+              </div>
+              <div class="rounded-xl bg-white/[0.03] border border-white/10 p-4">
+                <div class="font-medium text-white">Explore New Worlds</div>
+                <div class="text-xs text-muted mt-1">Discover fun and exciting environments.</div>
+              </div>
+              <div class="rounded-xl bg-white/[0.03] border border-white/10 p-4">
+                <div class="font-medium text-white">Competitive Battles</div>
+                <div class="text-xs text-muted mt-1">Challenge other players and win.</div>
+              </div>
+              <div class="rounded-xl bg-white/[0.03] border border-white/10 p-4">
+                <div class="font-medium text-white">Earn Rewards</div>
+                <div class="text-xs text-muted mt-1">Collect coins, diamonds, and prizes.</div>
+              </div>
+              <div class="rounded-xl bg-white/[0.03] border border-white/10 p-4">
+                <div class="font-medium text-white">Unlock Skins</div>
+                <div class="text-xs text-muted mt-1">Customize your character.</div>
+              </div>
+              <div class="rounded-xl bg-white/[0.03] border border-white/10 p-4">
+                <div class="font-medium text-white">Social Connection</div>
+                <div class="text-xs text-muted mt-1">Connect with friends and build clans.</div>
+              </div>
+              <div class="rounded-xl bg-white/[0.03] border border-white/10 p-4">
+                <div class="font-medium text-white">Global Rankings</div>
+                <div class="text-xs text-muted mt-1">Set records and climb the leaderboard.</div>
+              </div>
+              <div class="rounded-xl bg-white/[0.03] border border-white/10 p-4">
+                <div class="font-medium text-white">Cross-Platform</div>
+                <div class="text-xs text-muted mt-1">Play on desktop and mobile.</div>
+              </div>
+            </div>
+
+            <a href="#contact" class="btn-royal-primary group inline-flex items-center gap-2 px-6 py-3 text-[14px] font-medium">
+              <span>Explore Playhouse Arcade</span>
+              <span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
         <!-- Single Clean Stealth Venture Card (No Generic Placeholders) -->
         <div class="reveal-up rounded-2xl border border-dashed border-white/15 bg-white/[0.015] p-7 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6 hover:border-white/30 transition-colors">
           <div class="max-w-2xl">
             <div class="font-mono text-[11px] tracking-[0.16em] uppercase text-dimmed mb-2">
-              02 / STEALTH VENTURE
+              03 / STEALTH VENTURE
             </div>
             <h4 class="font-display font-semibold text-xl sm:text-2xl text-white mb-2">
               Confidential AI Venture
